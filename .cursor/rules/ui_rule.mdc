@@ -1,0 +1,96 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Janus UI 主题化架构规范
+
+## 1. 目标与设计哲学
+
+本规范旨在为 Janus UI 建立一个**灵活、可扩展、易于维护**的主题化系统。我们的目标是让UI的视觉表现（颜色、字体、间距等）与组件的结构和逻辑完全分离，允许用户根据个人偏好或环境（如浅色/深色模式）自由切换主题，同时让新主题的创建变得简单直观。
+
+核心设计哲学是**"语义化样式"**：我们不直接在组件中使用具体的颜色值（如 `#10111A`），而是使用代表其"用途"的语义化变量（如 `--janus-color-background-primary`）。主题的作用就是为这些语义化变量赋予具体的值。
+
+---
+
+## 2. 架构设计
+
+### 2.1. 语义化CSS变量 (Semantic CSS Variables)
+
+我们将定义一套全局的、与主题无关的CSS自定义属性（变量），这些变量描述的是UI元素的"角色"而非"外观"。所有组件的样式将**只允许**使用这些语义化变量。
+
+**示例：**
+
+```css
+/* Good: Semantic Variable */
+.panel {
+  background-color: var(--janus-color-background-panel);
+  border: 1px solid var(--janus-color-border-default);
+}
+
+/* Bad: Hardcoded Value or Theme-specific variable */
+.panel {
+  background-color: #1C1D2B; /* 错误：硬编码 */
+  border: 1px solid var(--nebula-border-primary); /* 错误：主题特定变量 */
+}
+```
+
+### 2.2. 主题定义
+
+- 每个主题都是一个独立的CSS文件，存放在 `webview-ui/src/styles/themes/` 目录下（例如 `nebula.css`, `daylight.css`）。
+- 主题文件的核心作用是为我们定义的**所有**语义化变量提供具体的值。
+- 主题通过 `data-theme` 属性选择器来应用。
+
+**示例 (`nebula.css`):**
+
+```css
+[data-theme='nebula'] {
+  --janus-color-background-primary: #10111A;
+  --janus-color-background-panel: #1C1D2B;
+  --janus-color-text-primary: #F0F0F5;
+  --janus-color-accent-primary: #8A2BE2;
+  --janus-gradient-accent: linear-gradient(135deg, #7F00FF, #E100FF);
+  /* ... etc. for all semantic variables */
+}
+```
+
+### 2.3. 主题切换机制
+
+1.  **React State**: 在主组件 `App.tsx` 中，使用 `useState` 维护当前的主题名称，例如 `const [theme, setTheme] = useState('nebula');`。
+2.  **DOM Attribute**: 将该 `theme` state 应用到应用根元素的 `data-theme` 属性上：`<div data-theme={theme}>...</div>`。
+3.  **动态加载**: 在 `App.tsx` 中，动态导入所有可用的主题CSS文件。CSS会根据根元素的 `data-theme` 属性自动应用正确的样式块。
+
+---
+
+## 3. 实现步骤
+
+1.  **创建语义化变量**: 新建 `webview-ui/src/styles/semantic.css` 文件，用于列出所有将要使用的语义化变量，但不赋值。此文件仅作为开发参考和代码提示的依据。
+2.  **创建主题文件**:
+    -   创建 `webview-ui/src/styles/themes/` 目录。
+    -   创建 `nebula.css` (我们当前的"Project Nebula"风格)，`daylight.css` (一个优雅的亮色主题)，以及 `cyberpunk.css` (一个高对比度的霓虹主题)。
+3.  **重构组件样式**: 全面审查并重构所有现有的CSS文件 (`App.css`, `CreateNodePanel.css` 等)，将其中所有硬编码的样式值和旧的 `--nebula-` 变量替换为新的 `--janus-` 语义化变量。
+4.  **实现前端逻辑**:
+    -   在 `App.tsx` 中实现主题状态管理和 `data-theme` 属性的动态绑定。
+    -   在 `SettingsPanel.tsx` 中添加一个主题选择下拉框。
+    -   该下拉框的值由 `App.tsx` 传入，其 `onChange` 事件会触发一个回调函数，更新 `App.tsx` 中的主题状态。
+5.  **实现后端通信 (可选但推荐)**:
+    -   为了持久化用户的选择，当主题在 `SettingsPanel` 中被更改时，应通过 `vscode.postMessage` 将选择发送给 `extension.ts`。
+    -   `extension.ts` 将此设置保存到VS Code的用户或工作区设置中。
+    -   当Webview启动时，`extension.ts` 读取已保存的主题设置，并发送给Webview，以便 `App.tsx` 初始化为用户上次选择的主题。
+
+---
+
+## 4. 待实现的高级主题
+
+### a. **Nebula (默认)**
+- **描述**: 我们现有的深色、未来感主题。
+- **核心色**: 深蓝紫色背景、品红色渐变强调色、辉光效果。
+
+### b. **Daylight**
+- **描述**: 一个干净、专业、适合日间工作的亮色主题。
+- **核心色**: 纯白/极浅灰色背景、深灰色文字、充满活力的蓝色或绿色作为强调色。组件之间通过细微的边框和阴影来区分。
+
+### c. **Cyberpunk**
+- **描述**: 一个高对比度、充满赛博朋克风格的主题。
+- **核心色**: 极深的（近乎黑色）背景、亮粉色和青色作为主强调色，文字和边框也使用这些霓虹色，可以加入一些扫描线或轻微的CRT屏幕效果作为背景。
+

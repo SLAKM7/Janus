@@ -1,0 +1,111 @@
+{
+  "name": "janus-vscode",
+  "displayName": "Janus VSCode",
+  "description": "VSCode extension for Janus Workflow Engine",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.88.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "janus-vscode.open-designer",
+        "title": "Janus: 打开工作流设计器",
+        "category": "Janus"
+      },
+      {
+        "command": "janus-vscode.create-workflow",
+        "title": "Janus: 创建新工作流",
+        "category": "Janus"
+      },
+      {
+        "command": "janus-vscode.generate-node-from-definition",
+        "title": "Janus: 从定义生成节点代码",
+        "category": "Janus"
+      },
+      {
+        "command": "janus.runInDevelopmentMode",
+        "title": "Janus: 开发模式运行",
+        "category": "Janus"
+      },
+      {
+        "command": "janus.buildForProduction",
+        "title": "Janus: 生产模式构建",
+        "category": "Janus"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "when": "resourceLangId == json && resourceDirname =~ /.*janus_engine[\\\\\\/]nodes[\\\\\\/]definitions$/",
+          "command": "janus-vscode.generate-node-from-definition",
+          "group": "generation@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Janus Workflow",
+      "properties": {
+        "janus.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Janus 可执行文件的路径。留空则会尝试从PATH中查找。"
+        },
+        "janus.nodeDirectory": {
+          "type": "string",
+          "default": "./nodes",
+          "description": "自定义节点定义文件的根目录。"
+        },
+        "janus.templates.nodeInterfacePath": {
+          "type": "string",
+          "default": "",
+          "description": "【模板】节点接口(interface)的Go模板文件路径。如果留空，将使用插件的默认模板。"
+        },
+        "janus.templates.nodeImplementationPath": {
+          "type": "string",
+          "default": "",
+          "description": "【模板】节点实现(implementation)的Go模板文件路径。如果留空，将使用插件的默认模板。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "install-webview": "npm --prefix webview-ui/ install",
+    "compile": "npm run build-webview && tsc -p ./",
+    "build-webview": "npm run --prefix webview-ui build",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "webpack": "webpack --mode development",
+    "webpack-dev": "webpack --mode development --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-web": "webpack"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.28.0",
+    "typescript": "^4.9.4",
+    "webpack": "^5.75.0",
+    "webpack-cli": "^5.0.1",
+    "ts-loader": "^9.4.2"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "reactflow": "^11.10.1",
+    "@types/react": "^18.0.26",
+    "@types/react-dom": "^18.0.9"
+  }
+} 

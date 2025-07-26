@@ -1,0 +1,263 @@
+[data-theme='glassmorphism'] {
+  /* ======================================== */
+  /*           Glassmorphism Theme            */
+  /* ======================================== */
+
+  /* Color: Background */
+  --janus-color-background-primary: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(255, 255, 255, 0.05) 100%);
+  --janus-color-background-panel: rgba(255, 255, 255, 0.15);
+  --janus-color-background-canvas: linear-gradient(135deg, 
+    rgba(120, 119, 198, 0.3) 0%, 
+    rgba(255, 195, 113, 0.3) 35%, 
+    rgba(255, 152, 171, 0.3) 100%);
+  --janus-color-background-input: rgba(255, 255, 255, 0.25);
+  --janus-color-background-interactive: rgba(255, 255, 255, 0.2);
+  --janus-color-background-interactive-hover: rgba(255, 255, 255, 0.3);
+  --janus-color-background-interactive-active: rgba(255, 255, 255, 0.4);
+  --janus-color-background-overlay: rgba(0, 0, 0, 0.3);
+
+  /* Color: Text */
+  --janus-color-text-primary: rgba(255, 255, 255, 0.98);
+  --janus-color-text-secondary: rgba(255, 255, 255, 0.80);
+  --janus-color-text-placeholder: rgba(255, 255, 255, 0.60);
+  --janus-color-text-accent: rgba(255, 255, 255, 1);
+  --janus-color-text-disabled: rgba(255, 255, 255, 0.4);
+  --janus-color-text-inverse: rgba(0, 0, 0, 0.8);
+
+  /* Color: Border */
+  --janus-color-border-default: rgba(255, 255, 255, 0.2);
+  --janus-color-border-interactive: rgba(255, 255, 255, 0.4);
+  --janus-color-border-interactive-hover: rgba(255, 255, 255, 0.6);
+  --janus-color-border-focus: rgba(255, 255, 255, 0.8);
+  --janus-color-border-divider: rgba(255, 255, 255, 0.15);
+
+  /* Color: Accent */
+  --janus-color-accent-primary: rgba(255, 255, 255, 0.9);
+  --janus-color-accent-primary-hover: rgba(255, 255, 255, 1);
+  --janus-color-accent-secondary: rgba(255, 255, 255, 0.6);
+  --janus-color-accent-gradient: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.4) 0%, 
+    rgba(255, 255, 255, 0.1) 100%);
+  --janus-color-accent-glow: 0 0 20px rgba(255, 255, 255, 0.3);
+
+  /* Color: Functional */
+  --janus-color-functional-success: rgba(76, 175, 80, 0.7);
+  --janus-color-functional-success-hover: rgba(76, 175, 80, 0.9);
+  --janus-color-functional-success-text: rgba(255, 255, 255, 0.95);
+
+  --janus-color-functional-warning: rgba(255, 193, 7, 0.7);
+  --janus-color-functional-warning-hover: rgba(255, 193, 7, 0.9);
+  --janus-color-functional-warning-text: rgba(0, 0, 0, 0.8);
+
+  --janus-color-functional-danger: rgba(244, 67, 54, 0.7);
+  --janus-color-functional-danger-hover: rgba(244, 67, 54, 0.9);
+  --janus-color-functional-danger-text: rgba(255, 255, 255, 0.95);
+
+  --janus-color-functional-info: rgba(33, 150, 243, 0.7);
+  --janus-color-functional-info-hover: rgba(33, 150, 243, 0.9);
+  --janus-color-functional-info-text: rgba(255, 255, 255, 0.95);
+
+  /* Spacing & Radius */
+  --janus-space-xs: 4px;
+  --janus-space-s: 8px;
+  --janus-space-m: 12px;
+  --janus-space-l: 16px;
+  --janus-space-xl: 24px;
+  --janus-space-xxl: 32px;
+  --janus-space-xxxl: 48px;
+
+  --janus-radius-s: 8px;
+  --janus-radius-m: 12px;
+  --janus-radius-l: 16px;
+  --janus-radius-xl: 20px;
+  --janus-radius-round: 50%;
+
+  /* Typography */
+  --janus-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --janus-font-family-mono: 'JetBrains Mono', 'SF Mono', Monaco, 'Cascadia Code', monospace;
+
+  --janus-font-size-xs: 10px;
+  --janus-font-size-s: 12px;
+  --janus-font-size-m: 14px;
+  --janus-font-size-l: 16px;
+  --janus-font-size-xl: 18px;
+  --janus-font-size-xxl: 20px;
+
+  --janus-font-weight-light: 300;
+  --janus-font-weight-regular: 400;
+  --janus-font-weight-medium: 500;
+  --janus-font-weight-bold: 600;
+  --janus-font-weight-black: 700;
+
+  --janus-line-height-tight: 1.2;
+  --janus-line-height-normal: 1.4;
+  --janus-line-height-relaxed: 1.6;
+
+  /* Shadows */
+  --janus-shadow-panel: 0 8px 32px rgba(0, 0, 0, 0.15),
+                        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  --janus-shadow-node: 0 4px 16px rgba(0, 0, 0, 0.1),
+                       0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+  --janus-shadow-node-hover: 0 8px 24px rgba(0, 0, 0, 0.15),
+                             0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+  --janus-shadow-node-dragging: 0 16px 48px rgba(0, 0, 0, 0.2),
+                                0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+  --janus-shadow-button: 0 2px 8px rgba(0, 0, 0, 0.1),
+                         0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  --janus-shadow-button-hover: 0 4px 12px rgba(0, 0, 0, 0.15),
+                               0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+  --janus-shadow-input-focus: 0 0 0 3px rgba(255, 255, 255, 0.2),
+                              0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+
+  /* Transitions */
+  --janus-transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --janus-transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --janus-transition-slow: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Z-Index */
+  --janus-z-index-dropdown: 1000;
+  --janus-z-index-sticky: 1020;
+  --janus-z-index-fixed: 1030;
+  --janus-z-index-modal-backdrop: 1040;
+  --janus-z-index-modal: 1050;
+  --janus-z-index-popover: 1060;
+  --janus-z-index-tooltip: 1070;
+  --janus-z-index-toast: 1080;
+
+  /* Glassmorphism Specific */
+  --janus-glass-background: rgba(255, 255, 255, 0.1);
+  --janus-glass-backdrop-filter: blur(20px) saturate(180%);
+  --janus-glass-border: 1px solid rgba(255, 255, 255, 0.2);
+  --janus-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  --janus-glass-overlay: rgba(255, 255, 255, 0.05);
+}
+
+/* Glassmorphism specific styles */
+[data-theme='glassmorphism'] body {
+  background: var(--janus-color-background-canvas);
+  backdrop-filter: blur(10px);
+}
+
+[data-theme='glassmorphism'] .workflow-designer {
+  background: transparent;
+}
+
+[data-theme='glassmorphism'] .canvas {
+  background: transparent;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.06) 0%, transparent 50%);
+  background-size: 400px 400px, 600px 600px;
+  background-position: 0% 0%, 100% 100%;
+}
+
+[data-theme='glassmorphism'] .node {
+  background: var(--janus-glass-background);
+  backdrop-filter: var(--janus-glass-backdrop-filter);
+  border: var(--janus-glass-border);
+  box-shadow: var(--janus-shadow-node);
+}
+
+[data-theme='glassmorphism'] .node:hover {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: var(--janus-shadow-node-hover);
+}
+
+[data-theme='glassmorphism'] .node.selected {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: var(--janus-color-accent-glow), var(--janus-shadow-node-hover);
+}
+
+[data-theme='glassmorphism'] .toolbar {
+  background: var(--janus-glass-background);
+  backdrop-filter: var(--janus-glass-backdrop-filter);
+  border: var(--janus-glass-border);
+  box-shadow: var(--janus-shadow-panel);
+}
+
+[data-theme='glassmorphism'] .toolbar button {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--janus-color-text-secondary);
+}
+
+[data-theme='glassmorphism'] .toolbar button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--janus-color-text-primary);
+  box-shadow: var(--janus-shadow-button-hover);
+}
+
+/* Panel styles for glassmorphism */
+[data-theme='glassmorphism'] .create-node-panel,
+[data-theme='glassmorphism'] .settings-panel,
+[data-theme='glassmorphism'] .panel {
+  background: var(--janus-glass-background);
+  backdrop-filter: var(--janus-glass-backdrop-filter);
+  border: var(--janus-glass-border);
+  box-shadow: var(--janus-shadow-panel);
+}
+
+/* Input styles for glassmorphism */
+[data-theme='glassmorphism'] input,
+[data-theme='glassmorphism'] select,
+[data-theme='glassmorphism'] textarea {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--janus-color-text-primary);
+}
+
+[data-theme='glassmorphism'] input:focus,
+[data-theme='glassmorphism'] select:focus,
+[data-theme='glassmorphism'] textarea:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--janus-color-border-focus);
+  box-shadow: var(--janus-shadow-input-focus);
+  outline: none;
+}
+
+[data-theme='glassmorphism'] input::placeholder,
+[data-theme='glassmorphism'] textarea::placeholder {
+  color: var(--janus-color-text-placeholder);
+}
+
+/* Select dropdown arrow styling for glassmorphism */
+[data-theme='glassmorphism'] select {
+  background-image: linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.8) 50%),
+                    linear-gradient(135deg, rgba(255, 255, 255, 0.8) 50%, transparent 50%);
+  background-position: calc(100% - 20px) calc(1em + 2px),
+                       calc(100% - 15px) calc(1em + 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 40px;
+  appearance: none;
+}
+
+/* Button styles for glassmorphism */
+[data-theme='glassmorphism'] .btn-primary {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--janus-color-text-primary);
+}
+
+[data-theme='glassmorphism'] .btn-primary:hover {
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: var(--janus-shadow-button-hover);
+}
+
+[data-theme='glassmorphism'] .btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--janus-color-text-secondary);
+}
+
+[data-theme='glassmorphism'] .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--janus-color-text-primary);
+}

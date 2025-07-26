@@ -1,0 +1,97 @@
+[data-theme='cyberpunk'] {
+  /* Color: Background */
+  --janus-color-background-primary: #0A0A0A;
+  --janus-color-background-panel: #141414;
+  --janus-color-background-canvas: #0A0A0A;
+  --janus-color-background-input: #1A1A1A;
+  --janus-color-background-interactive: rgba(236, 0, 140, 0.2);
+  --janus-color-background-interactive-hover: rgba(236, 0, 140, 0.3);
+
+  /* Color: Text */
+  --janus-color-text-primary: #00F0FF;
+  --janus-color-text-secondary: #A0A0A0;
+  --janus-color-text-placeholder: #707070;
+  --janus-color-text-accent: #EC008C;
+
+  /* Color: Border */
+  --janus-color-border-default: #EC008C;
+  --janus-color-border-interactive: #00F0FF;
+
+  /* Color: Accent */
+  --janus-color-accent-primary: #EC008C;
+  --janus-color-accent-gradient: linear-gradient(135deg, #EC008C, #FC6767);
+  --janus-color-accent-glow: 0 0 12px rgba(236, 0, 140, 0.7);
+
+  /* Color: Functional */
+  --janus-color-functional-success: rgba(57, 255, 20, 0.3);
+  --janus-color-functional-success-hover: rgba(57, 255, 20, 0.4);
+  --janus-color-functional-danger: rgba(255, 71, 71, 0.3);
+  --janus-color-functional-danger-hover: #FF4747;
+
+  /* Spacing & Radius */
+  --janus-radius-s: 2px;
+  --janus-radius-m: 4px;
+  --janus-radius-l: 4px;
+  --janus-radius-xl: 8px;
+
+  --janus-space-xs: 4px;
+  --janus-space-s: 8px;
+  --janus-space-m: 12px;
+  --janus-space-l: 16px;
+  --janus-space-xl: 24px;
+  --janus-space-xxl: 32px;
+
+  /* Font */
+  --janus-font-family: 'Fira Code', 'Courier New', monospace;
+  --janus-font-size-s: 12px;
+  --janus-font-size-m: 14px;
+  --janus-font-size-l: 16px;
+  --janus-font-size-xl: 18px;
+  
+  --janus-font-weight-regular: 400;
+  --janus-font-weight-medium: 500;
+  --janus-font-weight-bold: 600;
+
+  /* Shadow */
+  --janus-shadow-panel: 0 0 16px rgba(236, 0, 140, 0.2);
+  --janus-shadow-node: 0 0 8px rgba(0, 240, 255, 0.2);
+  --janus-shadow-node-dragging: 0 0 24px rgba(236, 0, 140, 0.5);
+}
+
+/* Cyberpunk specific input and select styles */
+[data-theme='cyberpunk'] input,
+[data-theme='cyberpunk'] select,
+[data-theme='cyberpunk'] textarea {
+  background: var(--janus-color-background-input);
+  border: 1px solid var(--janus-color-border-default);
+  color: var(--janus-color-text-primary);
+  border-radius: var(--janus-radius-m);
+  padding: var(--janus-space-s) var(--janus-space-m);
+  font-size: var(--janus-font-size-m);
+  font-family: var(--janus-font-family);
+}
+
+[data-theme='cyberpunk'] input:focus,
+[data-theme='cyberpunk'] select:focus,
+[data-theme='cyberpunk'] textarea:focus {
+  border-color: var(--janus-color-border-interactive);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.3);
+}
+
+[data-theme='cyberpunk'] input::placeholder,
+[data-theme='cyberpunk'] textarea::placeholder {
+  color: var(--janus-color-text-placeholder);
+}
+
+/* Select dropdown arrow styling for cyberpunk */
+[data-theme='cyberpunk'] select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--janus-color-text-secondary) 50%),
+                    linear-gradient(135deg, var(--janus-color-text-secondary) 50%, transparent 50%);
+  background-position: calc(100% - 20px) calc(1em + 2px),
+                       calc(100% - 15px) calc(1em + 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 40px;
+  appearance: none;
+} 

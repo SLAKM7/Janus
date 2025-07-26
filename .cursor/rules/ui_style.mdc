@@ -1,0 +1,103 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Janus UI 设计规范 - "Project Nebula"
+
+## 1. 设计哲学
+
+"Project Nebula" 是一套为 Janus 工作流引擎量身打造的设计系统。我们的目标是创造一个**直观、沉浸、富有未来感**的用户体验。设计灵感源于 n8n 的现代化界面，并融入了更具高级感的科幻美学，旨在让开发者在构建复杂工作流时，感受到力量与愉悦。
+
+---
+
+## 2. 色彩体系 (Color Palette)
+
+我们采用以深色为主的色彩方案，营造专注的编码环境，并用充满活力的渐变色和辉光效果作为视觉焦点，突出关键信息和可交互元素。
+
+- **基础背景 (Base Backgrounds)**
+  - `nebula-bg-deep`: `#10111A` (最深的背景，用于画布等主体区域)
+  - `nebula-bg-panel`: `#1C1D2B` (用于面板、侧边栏等浮动元素)
+
+- **主强调色 (Primary Accent)**
+  - `nebula-accent-gradient`: `linear-gradient(135deg, #7F00FF, #E100FF)` (紫罗兰到品红的渐变，用于主按钮、活动状态等)
+
+- **功能性颜色 (Functional Colors)**
+  - `nebula-text-primary`: `#F0F0F5` (主要文字颜色)
+  - `nebula-text-secondary`: `#A0A0B0` (次要文字、描述性文字)
+  - `nebula-text-placeholder`: `#606070` (输入框占位符)
+  - `nebula-border-primary`: `#303140` (主要边框颜色)
+  - `nebula-border-interactive`: `#8A2BE2` (可交互元素边框，如输入框聚焦时)
+  - `nebula-success`: `#00FF7F` (成功状态，如 springgreen)
+  - `nebula-error`: `#FF4500` (错误状态，如 orangered)
+  - `nebula-glow-effect`: `0 0 8px rgba(140, 43, 226, 0.5)` (紫色辉光，用于选中或悬浮效果)
+
+---
+
+## 3. 字体规范 (Typography)
+
+我们选择现代、清晰的无衬线字体，确保在任何屏幕尺寸下的可读性。
+
+- **字体族 (Font Family)**: `Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif`
+
+- **字号与字重 (Sizing & Weight)**:
+  - **大标题 (H1/Panel Title)**: `18px`, `Bold (600)`
+  - **次级标题 (H2)**: `16px`, `Semi-Bold (500)`
+  - **正文/标签 (Body/Label)**: `14px`, `Regular (400)`
+  - **描述文字 (Description)**: `12px`, `Regular (400)`
+
+---
+
+## 4. 组件风格 (Component Style)
+
+### 4.1 节点 (Node on Canvas)
+- **背景**: `nebula-bg-panel`
+- **边框**: `1px solid nebula-border-primary`
+- **选中状态**: 边框变为 `1px solid nebula-border-interactive`，并应用 `nebula-glow-effect` 盒子阴影。
+- **圆角**: `8px`
+- **连接点 (Handles)**: `4px` 圆点，默认 `nebula-border-primary`，悬浮时变为 `nebula-border-interactive` 并放大。
+
+### 4.2 面板 (Panels)
+- **背景**: `nebula-bg-panel`
+- **边框**: 无，通过 `box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3)` 创建悬浮感。
+- **圆角**: `12px`
+- **标题**: 使用"大标题"字体规范，颜色为 `nebula-text-primary`。
+
+### 4.3 按钮 (Buttons)
+- **主按钮 (Primary)**:
+  - 背景: `nebula-accent-gradient`
+  - 文字颜色: `nebula-text-primary`
+  - 悬浮效果: 亮度提升10%，并应用轻微的 `nebula-glow-effect`。
+- **次要按钮 (Secondary)**:
+  - 背景: `rgba(255, 255, 255, 0.1)`
+  - 文字颜色: `nebula-text-secondary`
+  - 悬浮效果: 背景变为 `rgba(255, 255, 255, 0.15)`。
+- **通用**: 圆角 `6px`，无边框，统一的内边距 `8px 16px`。
+
+### 4.4 输入框 (Input Fields)
+- **背景**: `nebula-bg-deep`
+- **边框**: `1px solid nebula-border-primary`
+- **文字颜色**: `nebula-text-primary`
+- **聚焦状态**: 边框变为 `1px solid nebula-border-interactive`。
+- **通用**: 圆角 `6px`，内边距 `8px 12px`。
+
+---
+
+## 5. 布局与间距 (Layout & Spacing)
+
+遵循 `4px` 基准网格系统，所有间距都应为4的倍数，以确保视觉节奏的统一。
+- **微间距 (Micro)**: `4px`
+- **小间距 (Small)**: `8px`
+- **中等间距 (Medium)**: `16px`
+- **大间距 (Large)**: `24px`
+- **超大间距 (X-Large)**: `32px`
+
+---
+
+## 6. 图标风格 (Iconography)
+
+- **风格**: 细线条、轮廓化 (Line style)。
+- **尺寸**: `16px` (标准) 或 `20px` (用于节点标题等)。
+- **颜色**: `nebula-text-secondary`。
+- **交互**: 在活动或悬浮状态下，颜色变为 `nebula-text-primary` 或主强调色。
+

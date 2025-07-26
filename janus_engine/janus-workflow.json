@@ -1,0 +1,125 @@
+{
+  "janusVersion": "1.0.0",
+  "name": "Default Workflow",
+  "description": "A default workflow created by Janus",
+  "nodes": [
+    {
+      "id": "node-1752598297370",
+      "type": "SendMail",
+      "position": {
+        "x": 789,
+        "y": 574
+      },
+      "parameters": {
+        "name": "New SendMail",
+        "content": null
+      }
+    },
+    {
+      "id": "node-1752599361894",
+      "type": "SendMail",
+      "position": {
+        "x": 1184,
+        "y": 574
+      },
+      "parameters": {
+        "name": "SendMail",
+        "content": null
+      }
+    },
+    {
+      "id": "node-1752599430107-0",
+      "type": "HttpRequest",
+      "position": {
+        "x": 585,
+        "y": 568
+      },
+      "parameters": {
+        "url": "https://httpbin.org/get",
+        "method": "GET",
+        "headers": {},
+        "name": "HttpRequest"
+      }
+    },
+    {
+      "id": "node-1752599430107-1",
+      "type": "End",
+      "position": {
+        "x": 1383,
+        "y": 576
+      },
+      "parameters": {
+        "name": "End"
+      }
+    },
+    {
+      "id": "node-1752600888535",
+      "type": "SendMail",
+      "position": {
+        "x": 985,
+        "y": 571
+      },
+      "parameters": {
+        "name": "SendMail",
+        "content": null
+      }
+    },
+    {
+      "id": "node-1752601972728-0",
+      "type": "HttpRequest",
+      "position": {
+        "x": 753,
+        "y": 284
+      },
+      "parameters": {
+        "url": "https://httpbin.org/get",
+        "method": "GET",
+        "headers": {},
+        "name": "HttpRequest"
+      }
+    },
+    {
+      "id": "node-1752602358804-0",
+      "type": "HttpRequest",
+      "position": {
+        "x": 1871,
+        "y": 499
+      },
+      "parameters": {
+        "url": "https://httpbin.org/get",
+        "method": "GET",
+        "headers": {},
+        "name": "HttpRequest"
+      }
+    },
+    {
+      "id": "node-1752602532447-0",
+      "type": "HttpRequest",
+      "position": {
+        "x": 1305,
+        "y": 188
+      },
+      "parameters": {
+        "url": "https://httpbin.org/get",
+        "method": "GET",
+        "headers": {},
+        "name": "HttpRequest"
+      }
+    },
+    {
+      "id": "node-1752602535122-0",
+      "type": "HttpRequest",
+      "position": {
+        "x": 2046,
+        "y": 168
+      },
+      "parameters": {
+        "url": "https://httpbin.org/get",
+        "method": "GET",
+        "headers": {},
+        "name": "HttpRequest"
+      }
+    }
+  ],
+  "edges": []
+}

@@ -1,0 +1,405 @@
+[data-theme='liquid-glass'] {
+  /* ======================================== */
+  /*           Liquid Glass Theme             */
+  /* ======================================== */
+
+  /* Color: Background */
+  --janus-color-background-primary: linear-gradient(135deg, 
+    rgba(64, 224, 208, 0.1) 0%, 
+    rgba(138, 43, 226, 0.1) 35%,
+    rgba(30, 144, 255, 0.1) 100%);
+  --janus-color-background-panel: rgba(255, 255, 255, 0.12);
+  --janus-color-background-canvas: linear-gradient(135deg, 
+    rgba(0, 191, 255, 0.15) 0%, 
+    rgba(138, 43, 226, 0.1) 35%, 
+    rgba(64, 224, 208, 0.15) 100%);
+  --janus-color-background-input: rgba(255, 255, 255, 0.20);
+  --janus-color-background-interactive: rgba(255, 255, 255, 0.18);
+  --janus-color-background-interactive-hover: rgba(255, 255, 255, 0.25);
+  --janus-color-background-interactive-active: rgba(255, 255, 255, 0.35);
+  --janus-color-background-overlay: rgba(0, 0, 0, 0.25);
+
+  /* Color: Text */
+  --janus-color-text-primary: rgba(255, 255, 255, 0.98);
+  --janus-color-text-secondary: rgba(255, 255, 255, 0.85);
+  --janus-color-text-placeholder: rgba(255, 255, 255, 0.65);
+  --janus-color-text-accent: rgba(64, 224, 208, 1);
+  --janus-color-text-disabled: rgba(255, 255, 255, 0.35);
+  --janus-color-text-inverse: rgba(0, 0, 0, 0.85);
+
+  /* Color: Border */
+  --janus-color-border-default: rgba(255, 255, 255, 0.25);
+  --janus-color-border-interactive: rgba(64, 224, 208, 0.6);
+  --janus-color-border-interactive-hover: rgba(64, 224, 208, 0.8);
+  --janus-color-border-focus: rgba(64, 224, 208, 1);
+  --janus-color-border-divider: rgba(255, 255, 255, 0.18);
+
+  /* Color: Accent */
+  --janus-color-accent-primary: rgba(64, 224, 208, 0.9);
+  --janus-color-accent-primary-hover: rgba(64, 224, 208, 1);
+  --janus-color-accent-secondary: rgba(138, 43, 226, 0.7);
+  --janus-color-accent-gradient: linear-gradient(135deg, 
+    rgba(64, 224, 208, 0.3) 0%, 
+    rgba(138, 43, 226, 0.2) 50%,
+    rgba(30, 144, 255, 0.3) 100%);
+  --janus-color-accent-glow: 0 0 25px rgba(64, 224, 208, 0.4);
+
+  /* Color: Functional */
+  --janus-color-functional-success: rgba(0, 255, 127, 0.65);
+  --janus-color-functional-success-hover: rgba(0, 255, 127, 0.85);
+  --janus-color-functional-success-text: rgba(255, 255, 255, 0.95);
+
+  --janus-color-functional-warning: rgba(255, 215, 0, 0.7);
+  --janus-color-functional-warning-hover: rgba(255, 215, 0, 0.9);
+  --janus-color-functional-warning-text: rgba(0, 0, 0, 0.8);
+
+  --janus-color-functional-danger: rgba(255, 99, 132, 0.7);
+  --janus-color-functional-danger-hover: rgba(255, 99, 132, 0.9);
+  --janus-color-functional-danger-text: rgba(255, 255, 255, 0.95);
+
+  --janus-color-functional-info: rgba(30, 144, 255, 0.7);
+  --janus-color-functional-info-hover: rgba(30, 144, 255, 0.9);
+  --janus-color-functional-info-text: rgba(255, 255, 255, 0.95);
+
+  /* Spacing & Radius */
+  --janus-space-xs: 4px;
+  --janus-space-s: 8px;
+  --janus-space-m: 12px;
+  --janus-space-l: 16px;
+  --janus-space-xl: 24px;
+  --janus-space-xxl: 32px;
+  --janus-space-xxxl: 48px;
+
+  --janus-radius-s: 12px;
+  --janus-radius-m: 16px;
+  --janus-radius-l: 20px;
+  --janus-radius-xl: 24px;
+  --janus-radius-round: 50%;
+
+  /* Typography */
+  --janus-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --janus-font-family-mono: 'JetBrains Mono', 'SF Mono', Monaco, 'Cascadia Code', monospace;
+
+  --janus-font-size-xs: 10px;
+  --janus-font-size-s: 12px;
+  --janus-font-size-m: 14px;
+  --janus-font-size-l: 16px;
+  --janus-font-size-xl: 18px;
+  --janus-font-size-xxl: 20px;
+
+  --janus-font-weight-light: 300;
+  --janus-font-weight-regular: 400;
+  --janus-font-weight-medium: 500;
+  --janus-font-weight-bold: 600;
+  --janus-font-weight-black: 700;
+
+  --janus-line-height-tight: 1.2;
+  --janus-line-height-normal: 1.4;
+  --janus-line-height-relaxed: 1.6;
+
+  /* Shadows */
+  --janus-shadow-panel: 0 12px 40px rgba(0, 0, 0, 0.12),
+                        0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+                        0 1px 0 rgba(255, 255, 255, 0.2) inset;
+  --janus-shadow-node: 0 6px 20px rgba(0, 0, 0, 0.08),
+                       0 0 0 1px rgba(255, 255, 255, 0.2) inset,
+                       0 1px 0 rgba(255, 255, 255, 0.25) inset;
+  --janus-shadow-node-hover: 0 10px 30px rgba(0, 0, 0, 0.12),
+                             0 0 0 1px rgba(64, 224, 208, 0.3) inset,
+                             0 1px 0 rgba(255, 255, 255, 0.3) inset;
+  --janus-shadow-node-dragging: 0 20px 60px rgba(0, 0, 0, 0.18),
+                                0 0 0 1px rgba(64, 224, 208, 0.4) inset,
+                                0 1px 0 rgba(255, 255, 255, 0.35) inset;
+  --janus-shadow-button: 0 3px 10px rgba(0, 0, 0, 0.08),
+                         0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+                         0 1px 0 rgba(255, 255, 255, 0.2) inset;
+  --janus-shadow-button-hover: 0 6px 16px rgba(0, 0, 0, 0.12),
+                               0 0 0 1px rgba(64, 224, 208, 0.25) inset,
+                               0 1px 0 rgba(255, 255, 255, 0.25) inset;
+  --janus-shadow-input-focus: 0 0 0 3px rgba(64, 224, 208, 0.25),
+                              0 0 0 1px rgba(64, 224, 208, 0.4) inset,
+                              0 1px 0 rgba(255, 255, 255, 0.3) inset;
+
+  /* Transitions */
+  --janus-transition-fast: 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --janus-transition-normal: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --janus-transition-slow: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Z-Index */
+  --janus-z-index-dropdown: 1000;
+  --janus-z-index-sticky: 1020;
+  --janus-z-index-fixed: 1030;
+  --janus-z-index-modal-backdrop: 1040;
+  --janus-z-index-modal: 1050;
+  --janus-z-index-popover: 1060;
+  --janus-z-index-tooltip: 1070;
+  --janus-z-index-toast: 1080;
+
+  /* Liquid Glass Specific */
+  --janus-glass-background: rgba(255, 255, 255, 0.12);
+  --janus-glass-backdrop-filter: blur(25px) saturate(200%) brightness(1.1);
+  --janus-glass-border: 1px solid rgba(255, 255, 255, 0.25);
+  --janus-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --janus-glass-overlay: rgba(255, 255, 255, 0.08);
+}
+
+/* Liquid Glass specific styles */
+[data-theme='liquid-glass'] body {
+  background: var(--janus-color-background-canvas);
+  backdrop-filter: blur(15px);
+}
+
+[data-theme='liquid-glass'] .workflow-designer {
+  background: transparent;
+}
+
+[data-theme='liquid-glass'] .canvas {
+  background: transparent;
+  background-image: 
+    radial-gradient(ellipse at 20% 30%, rgba(64, 224, 208, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 70%, rgba(138, 43, 226, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 20%, rgba(30, 144, 255, 0.05) 0%, transparent 70%);
+  background-size: 600px 800px, 800px 600px, 1000px 500px;
+  background-position: 0% 0%, 100% 100%, 50% 0%;
+}
+
+[data-theme='liquid-glass'] .node {
+  background: var(--janus-glass-background);
+  backdrop-filter: var(--janus-glass-backdrop-filter);
+  border: var(--janus-glass-border);
+  box-shadow: var(--janus-shadow-node);
+  position: absolute;
+  overflow: hidden;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  padding: var(--janus-space-m) var(--janus-space-l);
+  cursor: grab;
+  border-radius: var(--janus-radius-l);
+  user-select: none;
+}
+
+[data-theme='liquid-glass'] .node::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.08) 0%, 
+    transparent 50%, 
+    rgba(64, 224, 208, 0.03) 100%);
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.6;
+}
+
+[data-theme='liquid-glass'] .node:hover {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: var(--janus-shadow-node-hover);
+}
+
+[data-theme='liquid-glass'] .node.dragging {
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: var(--janus-shadow-node-dragging);
+  cursor: grabbing;
+  z-index: 100;
+}
+
+[data-theme='liquid-glass'] .node:active {
+  cursor: grabbing;
+}
+
+[data-theme='liquid-glass'] .node.selected {
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(64, 224, 208, 0.5);
+  box-shadow: var(--janus-color-accent-glow), var(--janus-shadow-node-hover);
+}
+
+[data-theme='liquid-glass'] .toolbar {
+  background: var(--janus-glass-background);
+  backdrop-filter: var(--janus-glass-backdrop-filter);
+  border: var(--janus-glass-border);
+  box-shadow: var(--janus-shadow-panel);
+  position: absolute;
+  top: var(--janus-space-l);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--janus-space-s);
+  border-radius: var(--janus-radius-xl);
+  display: flex;
+  gap: var(--janus-space-s);
+  z-index: 10;
+  overflow: hidden;
+}
+
+[data-theme='liquid-glass'] .toolbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, 
+    rgba(64, 224, 208, 0.03) 0%, 
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(138, 43, 226, 0.03) 100%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+[data-theme='liquid-glass'] .toolbar button {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--janus-color-text-secondary);
+  border-radius: var(--janus-radius-m);
+  cursor: pointer;
+  font-size: var(--janus-font-size-m);
+  padding: var(--janus-space-s) var(--janus-space-l);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--janus-transition-normal);
+}
+
+[data-theme='liquid-glass'] .toolbar button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.05) 0%, 
+    transparent 100%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+[data-theme='liquid-glass'] .toolbar button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.25);
+  color: var(--janus-color-text-primary);
+  box-shadow: var(--janus-shadow-button-hover);
+}
+
+/* Panel styles for liquid glass */
+[data-theme='liquid-glass'] .create-node-panel,
+[data-theme='liquid-glass'] .settings-panel,
+[data-theme='liquid-glass'] .panel {
+  background: var(--janus-glass-background);
+  backdrop-filter: var(--janus-glass-backdrop-filter);
+  border: var(--janus-glass-border);
+  box-shadow: var(--janus-shadow-panel);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme='liquid-glass'] .panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(145deg, 
+    rgba(255, 255, 255, 0.08) 0%, 
+    rgba(64, 224, 208, 0.02) 50%,
+    rgba(138, 43, 226, 0.02) 100%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Input styles for liquid glass */
+[data-theme='liquid-glass'] input,
+[data-theme='liquid-glass'] select,
+[data-theme='liquid-glass'] textarea {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--janus-color-text-primary);
+  position: relative;
+}
+
+[data-theme='liquid-glass'] input:focus,
+[data-theme='liquid-glass'] select:focus,
+[data-theme='liquid-glass'] textarea:focus {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--janus-color-border-focus);
+  box-shadow: var(--janus-shadow-input-focus);
+  outline: none;
+}
+
+[data-theme='liquid-glass'] input::placeholder,
+[data-theme='liquid-glass'] textarea::placeholder {
+  color: var(--janus-color-text-placeholder);
+}
+
+/* Select dropdown arrow styling for liquid glass */
+[data-theme='liquid-glass'] select {
+  background-image: linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.8) 50%),
+                    linear-gradient(135deg, rgba(255, 255, 255, 0.8) 50%, transparent 50%);
+  background-position: calc(100% - 20px) calc(1em + 2px),
+                       calc(100% - 15px) calc(1em + 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 40px;
+  appearance: none;
+}
+
+/* Button styles for liquid glass */
+[data-theme='liquid-glass'] .btn-primary {
+  background: rgba(64, 224, 208, 0.15);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(64, 224, 208, 0.3);
+  color: var(--janus-color-text-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme='liquid-glass'] .btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(64, 224, 208, 0.1) 0%, 
+    transparent 100%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+[data-theme='liquid-glass'] .btn-primary:hover {
+  background: rgba(64, 224, 208, 0.25);
+  box-shadow: var(--janus-shadow-button-hover);
+}
+
+[data-theme='liquid-glass'] .btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--janus-color-text-secondary);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme='liquid-glass'] .btn-secondary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.05) 0%, 
+    transparent 100%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+[data-theme='liquid-glass'] .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--janus-color-text-primary);
+}

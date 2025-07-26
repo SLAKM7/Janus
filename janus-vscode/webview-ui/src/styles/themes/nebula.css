@@ -1,0 +1,100 @@
+[data-theme='nebula'] {
+  /* ======================================== */
+  /*             Semantic Tokens              */
+  /* ======================================== */
+
+  /* Color: Background */
+  --janus-color-background-primary: #10111A;
+  --janus-color-background-panel: #1C1D2B;
+  --janus-color-background-canvas: #10111A;
+  --janus-color-background-input: #242530;
+  --janus-color-background-interactive: rgba(255, 255, 255, 0.1);
+  --janus-color-background-interactive-hover: rgba(255, 255, 255, 0.15);
+
+  /* Color: Text */
+  --janus-color-text-primary: #F0F0F5;
+  --janus-color-text-secondary: #A0A0B0;
+  --janus-color-text-placeholder: #707080;
+  --janus-color-text-accent: #E100FF;
+
+  /* Color: Border */
+  --janus-color-border-default: #303140;
+  --janus-color-border-interactive: #8A2BE2;
+
+  /* Color: Accent */
+  --janus-color-accent-primary: #8A2BE2;
+  --janus-color-accent-gradient: linear-gradient(135deg, #7F00FF, #E100FF);
+  --janus-color-accent-glow: 0 0 8px rgba(140, 43, 226, 0.5);
+
+  /* Color: Functional */
+  --janus-color-functional-success: rgba(0, 255, 127, 0.15);
+  --janus-color-functional-success-hover: rgba(0, 255, 127, 0.25);
+  --janus-color-functional-danger: rgba(255, 69, 0, 0.3);
+  --janus-color-functional-danger-hover: #FF4500;
+
+  /* Spacing & Radius */
+  --janus-radius-s: 4px;
+  --janus-radius-m: 6px;
+  --janus-radius-l: 8px;
+  --janus-radius-xl: 12px;
+
+  --janus-space-xs: 4px;
+  --janus-space-s: 8px;
+  --janus-space-m: 12px;
+  --janus-space-l: 16px;
+  --janus-space-xl: 24px;
+  --janus-space-xxl: 32px;
+
+  /* Font */
+  --janus-font-family: 'Inter', -apple-system, sans-serif;
+  --janus-font-size-s: 12px;
+  --janus-font-size-m: 14px;
+  --janus-font-size-l: 16px;
+  --janus-font-size-xl: 18px;
+
+  --janus-font-weight-regular: 400;
+  --janus-font-weight-medium: 500;
+  --janus-font-weight-bold: 600;
+
+  /* Shadow */
+  --janus-shadow-panel: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --janus-shadow-node: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --janus-shadow-node-dragging: 0 12px 48px rgba(0, 0, 0, 0.4);
+}
+
+/* Nebula specific input and select styles */
+[data-theme='nebula'] input,
+[data-theme='nebula'] select,
+[data-theme='nebula'] textarea {
+  background: var(--janus-color-background-input);
+  border: 1px solid var(--janus-color-border-default);
+  color: var(--janus-color-text-primary);
+  border-radius: var(--janus-radius-m);
+  padding: var(--janus-space-s) var(--janus-space-m);
+  font-size: var(--janus-font-size-m);
+}
+
+[data-theme='nebula'] input:focus,
+[data-theme='nebula'] select:focus,
+[data-theme='nebula'] textarea:focus {
+  border-color: var(--janus-color-border-interactive);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(138, 43, 226, 0.2);
+}
+
+[data-theme='nebula'] input::placeholder,
+[data-theme='nebula'] textarea::placeholder {
+  color: var(--janus-color-text-placeholder);
+}
+
+/* Select dropdown arrow styling for Nebula */
+[data-theme='nebula'] select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--janus-color-text-secondary) 50%),
+                    linear-gradient(135deg, var(--janus-color-text-secondary) 50%, transparent 50%);
+  background-position: calc(100% - 20px) calc(1em + 2px),
+                       calc(100% - 15px) calc(1em + 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 40px;
+  appearance: none;
+} 

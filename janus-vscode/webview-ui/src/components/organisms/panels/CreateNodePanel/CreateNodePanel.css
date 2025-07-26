@@ -1,0 +1,248 @@
+.panel-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.panel {
+    background-color: var(--janus-color-background-panel);
+    padding: var(--janus-space-xl);
+    border-radius: var(--janus-radius-xl);
+    box-shadow: var(--janus-shadow-panel);
+    border: 1px solid var(--janus-color-border-default);
+    width: 90%;
+    max-width: 600px;
+    color: var(--janus-color-text-primary);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.panel h2 {
+    font-size: var(--janus-font-size-xl);
+    font-weight: var(--janus-font-weight-bold);
+    color: var(--janus-color-text-primary);
+    margin-top: 0;
+    margin-bottom: var(--janus-space-xl);
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: var(--janus-space-l);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--janus-space-s);
+    color: var(--janus-color-text-secondary);
+    font-size: var(--janus-font-size-m);
+    font-weight: var(--janus-font-weight-medium);
+}
+
+.form-group input[type="text"],
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    background-color: var(--janus-color-background-input);
+    border: 1px solid var(--janus-color-border-default);
+    border-radius: var(--janus-radius-m);
+    padding: var(--janus-space-s) var(--janus-space-m);
+    color: var(--janus-color-text-primary);
+    font-size: var(--janus-font-size-m);
+    transition: all 0.2s;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--janus-color-border-interactive);
+}
+
+.form-group textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.form-group .schema-input {
+    min-height: 150px;
+    font-family: var(--vscode-editor-font-family);
+    font-size: var(--vscode-editor-font-size);
+}
+
+.panel-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--janus-space-l);
+    margin-top: var(--janus-space-xl);
+}
+
+.panel-buttons button {
+    padding: var(--janus-space-m) var(--janus-space-l);
+    border: none;
+    border-radius: var(--janus-radius-m);
+    cursor: pointer;
+    font-size: var(--janus-font-size-m);
+    font-weight: var(--janus-font-weight-bold);
+    transition: all 0.2s;
+}
+
+.panel-buttons button.primary {
+    background: var(--janus-color-accent-gradient);
+    color: var(--janus-color-text-primary);
+}
+
+.panel-buttons button.primary:hover {
+    filter: brightness(1.2);
+    box-shadow: var(--janus-color-accent-glow);
+}
+
+.panel-buttons button.secondary {
+    background-color: var(--janus-color-background-interactive);
+    color: var(--janus-color-text-secondary);
+}
+
+.panel-buttons button.secondary:hover {
+    background-color: var(--janus-color-background-interactive-hover);
+    color: var(--janus-color-text-primary);
+}
+
+/* Styles for NodeSelectorPanel */
+.node-list {
+    max-height: 400px;
+    overflow-y: auto;
+    background-color: var(--janus-color-background-input);
+    border-radius: var(--janus-radius-l);
+    padding: var(--janus-space-s);
+}
+
+.node-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.node-list-item {
+    padding: var(--janus-space-m);
+    border-radius: var(--janus-radius-m);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.node-list-item:hover {
+    background-color: var(--janus-color-background-interactive);
+}
+
+.node-list-item-name {
+    font-weight: var(--janus-font-weight-bold);
+    font-size: var(--janus-font-size-m);
+    color: var(--janus-color-text-primary);
+}
+
+.node-list-item-desc {
+    font-size: var(--janus-font-size-s);
+    color: var(--janus-color-text-secondary);
+    margin-top: var(--janus-space-xs);
+}
+
+/* Styles for CreateNodePanel parameter editor */
+.parameter-section {
+    margin-top: var(--janus-space-xl);
+    padding-top: var(--janus-space-l);
+    border-top: 1px solid var(--janus-color-border-default);
+}
+
+.parameter-section h4 {
+    margin-top: 0;
+    margin-bottom: var(--janus-space-l);
+    color: var(--janus-color-text-secondary);
+    font-size: var(--janus-font-size-l);
+    font-weight: var(--janus-font-weight-bold);
+}
+
+.parameter-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--janus-space-s);
+    background-color: var(--janus-color-background-input);
+    padding: var(--janus-space-s);
+    border-radius: var(--janus-radius-l);
+}
+
+.parameter-item {
+    display: flex;
+    align-items: center;
+    gap: var(--janus-space-s);
+}
+
+.parameter-item input,
+.parameter-item select {
+    background-color: var(--janus-color-background-panel);
+    border: 1px solid var(--janus-color-border-default);
+    border-radius: var(--janus-radius-m);
+    padding: var(--janus-space-s);
+    color: var(--janus-color-text-primary);
+}
+
+.param-input-name { 
+    flex: 2; 
+    min-width: 0; /* 允许收缩 */
+}
+.param-select-type { 
+    flex: 1; 
+    min-width: 0; /* 允许收缩 */
+}
+.param-input-desc { 
+    flex: 3; 
+    min-width: 0; /* 允许收缩 */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.parameter-item input:focus,
+.parameter-item select:focus {
+    outline: none;
+    border-color: var(--janus-color-border-interactive);
+}
+
+.remove-param-btn {
+    background: transparent;
+    border: none;
+    color: var(--janus-color-text-secondary);
+    cursor: pointer;
+    padding: var(--janus-space-s);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--janus-radius-m);
+    transition: all 0.2s;
+}
+
+.remove-param-btn:hover {
+    background-color: var(--janus-color-functional-danger-hover);
+    color: var(--janus-color-text-primary);
+}
+
+.add-param-btn {
+    width: 100%;
+    margin-top: var(--janus-space-m);
+    padding: var(--janus-space-m) var(--janus-space-l);
+    background-color: transparent;
+    border: 1px dashed var(--janus-color-border-default);
+    color: var(--janus-color-text-secondary);
+    font-weight: var(--janus-font-weight-medium);
+    border-radius: var(--janus-radius-m);
+    transition: all 0.2s;
+}
+
+.add-param-btn:hover {
+    border-color: var(--janus-color-border-interactive);
+    color: var(--janus-color-text-primary);
+    background-color: var(--janus-color-background-interactive);
+} 

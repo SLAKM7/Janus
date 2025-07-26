@@ -1,0 +1,96 @@
+[data-theme='daylight'] {
+  /* Color: Background */
+  --janus-color-background-primary: #F7F7F8;
+  --janus-color-background-panel: #FFFFFF;
+  --janus-color-background-canvas: #F7F7F8;
+  --janus-color-background-input: #FFFFFF;
+  --janus-color-background-interactive: #E9E9EB;
+  --janus-color-background-interactive-hover: #E1E1E3;
+
+  /* Color: Text */
+  --janus-color-text-primary: #1A1A1A;
+  --janus-color-text-secondary: #6B6B6B;
+  --janus-color-text-placeholder: #9A9A9A;
+  --janus-color-text-accent: #007AFF;
+
+  /* Color: Border */
+  --janus-color-border-default: #E1E1E3;
+  --janus-color-border-interactive: #007AFF;
+
+  /* Color: Accent */
+  --janus-color-accent-primary: #007AFF;
+  --janus-color-accent-gradient: linear-gradient(135deg, #007AFF, #00C6FF);
+  --janus-color-accent-glow: 0 0 8px rgba(0, 122, 255, 0.3);
+
+  /* Color: Functional */
+  --janus-color-functional-success: #34C759;
+  --janus-color-functional-success-hover: #2DAA4C;
+  --janus-color-functional-danger: #FF3B30;
+  --janus-color-functional-danger-hover: #E5352A;
+
+  /* Spacing & Radius */
+  --janus-radius-s: 4px;
+  --janus-radius-m: 6px;
+  --janus-radius-l: 8px;
+  --janus-radius-xl: 12px;
+
+  --janus-space-xs: 4px;
+  --janus-space-s: 8px;
+  --janus-space-m: 12px;
+  --janus-space-l: 16px;
+  --janus-space-xl: 24px;
+  --janus-space-xxl: 32px;
+
+  /* Font */
+  --janus-font-family: 'Inter', -apple-system, sans-serif;
+  --janus-font-size-s: 12px;
+  --janus-font-size-m: 14px;
+  --janus-font-size-l: 16px;
+  --janus-font-size-xl: 18px;
+
+  --janus-font-weight-regular: 400;
+  --janus-font-weight-medium: 500;
+  --janus-font-weight-bold: 600;
+  
+  /* Shadow */
+  --janus-shadow-panel: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --janus-shadow-node: 0 2px 8px rgba(0, 0, 0, 0.07);
+  --janus-shadow-node-dragging: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Daylight specific input and select styles */
+[data-theme='daylight'] input,
+[data-theme='daylight'] select,
+[data-theme='daylight'] textarea {
+  background: var(--janus-color-background-input);
+  border: 1px solid var(--janus-color-border-default);
+  color: var(--janus-color-text-primary);
+  border-radius: var(--janus-radius-m);
+  padding: var(--janus-space-s) var(--janus-space-m);
+  font-size: var(--janus-font-size-m);
+}
+
+[data-theme='daylight'] input:focus,
+[data-theme='daylight'] select:focus,
+[data-theme='daylight'] textarea:focus {
+  border-color: var(--janus-color-border-interactive);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.2);
+}
+
+[data-theme='daylight'] input::placeholder,
+[data-theme='daylight'] textarea::placeholder {
+  color: var(--janus-color-text-placeholder);
+}
+
+/* Select dropdown arrow styling for daylight */
+[data-theme='daylight'] select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--janus-color-text-secondary) 50%),
+                    linear-gradient(135deg, var(--janus-color-text-secondary) 50%, transparent 50%);
+  background-position: calc(100% - 20px) calc(1em + 2px),
+                       calc(100% - 15px) calc(1em + 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 40px;
+  appearance: none;
+} 

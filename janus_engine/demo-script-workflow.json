@@ -1,0 +1,125 @@
+{
+  "janusVersion": "1.0.0",
+  "name": "脚本化Go功能演示",
+  "description": "演示Janus的脚本化Go代码执行能力",
+  "nodes": [
+    {
+      "id": "start-node",
+      "type": "Start",
+      "position": {
+        "x": 100,
+        "y": 100
+      },
+      "parameters": {
+        "message": "开始脚本化Go演示"
+      }
+    },
+    {
+      "id": "codelogic-demo",
+      "type": "CodeLogic",
+      "position": {
+        "x": 300,
+        "y": 100
+      },
+      "parameters": {
+        "script_path": "./demo_script.go",
+        "function": "demoMain",
+        "description": "执行Go脚本演示"
+      }
+    },
+    {
+      "id": "text-transform",
+      "type": "CodeLogic",
+      "position": {
+        "x": 500,
+        "y": 100
+      },
+      "parameters": {
+        "script_path": "./demo_script.go",
+        "function": "transformText",
+        "description": "文本转换演示"
+      }
+    },
+    {
+      "id": "user-data-processing",
+      "type": "CodeLogic", 
+      "position": {
+        "x": 300,
+        "y": 300
+      },
+      "parameters": {
+        "script_path": "./demo_script.go",
+        "function": "processUserData",
+        "description": "用户数据处理演示"
+      }
+    },
+    {
+      "id": "api-simulation",
+      "type": "CodeLogic",
+      "position": {
+        "x": 500,
+        "y": 300
+      },
+      "parameters": {
+        "script_path": "./demo_script.go",
+        "function": "apiSimulation",
+        "description": "API调用模拟演示"
+      }
+    },
+    {
+      "id": "end-node",
+      "type": "End",
+      "position": {
+        "x": 700,
+        "y": 200
+      },
+      "parameters": {
+        "message": "脚本化Go演示完成"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "source": "start-node",
+      "sourceHandle": "output",
+      "target": "codelogic-demo",
+      "targetHandle": "input"
+    },
+    {
+      "id": "edge-2", 
+      "source": "codelogic-demo",
+      "sourceHandle": "output",
+      "target": "text-transform",
+      "targetHandle": "input"
+    },
+    {
+      "id": "edge-3",
+      "source": "start-node",
+      "sourceHandle": "output",
+      "target": "user-data-processing",
+      "targetHandle": "input"
+    },
+    {
+      "id": "edge-4",
+      "source": "user-data-processing",
+      "sourceHandle": "output",
+      "target": "api-simulation",
+      "targetHandle": "input"
+    },
+    {
+      "id": "edge-5",
+      "source": "text-transform",
+      "sourceHandle": "output",
+      "target": "end-node",
+      "targetHandle": "input"
+    },
+    {
+      "id": "edge-6",
+      "source": "api-simulation",
+      "sourceHandle": "output",
+      "target": "end-node",
+      "targetHandle": "input"
+    }
+  ]
+} 

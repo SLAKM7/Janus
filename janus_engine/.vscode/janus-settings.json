@@ -1,0 +1,19 @@
+{
+  "nodeDirectory": "./workflow/nodes",
+  "executablePath": "./janus.exe",
+  "templatePaths": {
+    "node": {
+      "path": "./workflow/templates/node.go.tpl",
+      "fileExtension": ".go",
+      "outputPath": "./internal/nodes"
+    },
+    "node_impl": {
+      "path": "./workflow/templates/node_impl.go.tpl",
+      "fileExtension": ".go",
+      "outputPath": "./internal/nodes",
+      "fileNamingRule": "{{node_name}}_impl"
+    }
+  },
+  "historyMaxSize": 50,
+  "autoSave": true
+}

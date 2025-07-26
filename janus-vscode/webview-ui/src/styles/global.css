@@ -1,0 +1,20 @@
+body {
+  background-color: var(--janus-color-background-primary);
+  color: var(--janus-color-text-primary);
+  font-family: var(--janus-font-family);
+  font-size: var(--janus-font-size-m);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Add some base styles for form elements */
+input, select, button, textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+} 

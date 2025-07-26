@@ -1,0 +1,9 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+生产的所有文档存放到 ai_docs 目录下!!!
+不要输出多余文档，除非用户指定输出
+
+不要写任何example，除非用户指定

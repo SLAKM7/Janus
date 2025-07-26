@@ -1,0 +1,432 @@
+:root {
+  --color-bg: #1a1a1a;
+  --color-bg-canvas: #1e1e1e;
+  --color-grid: rgba(255, 255, 255, 0.05);
+  --color-node-border: #333;
+  --color-node-bg: #2a2a2a;
+  --color-node-shadow: rgba(0, 0, 0, 0.3);
+  --color-text: #f0f0f0;
+  --color-text-dim: #888;
+  --color-accent-green: #2d9d78;
+  --color-accent-blue: #3b82f6;
+  --color-accent-purple: #8b5cf6;
+  --color-accent-red: #ef4444;
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    overflow: hidden;
+}
+
+.workflow-designer {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--janus-color-background-primary);
+    color: var(--janus-color-text-primary);
+    font-family: var(--janus-font-family);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    position: relative;
+}
+
+.workspace-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.canvas-workspace {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.ui-controls-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.ui-controls-layer > * {
+    pointer-events: auto;
+}
+
+.bottom-left-controls {
+    position: absolute;
+    bottom: var(--janus-space-l);
+    left: var(--janus-space-l);
+    display: flex;
+    flex-direction: column;
+    gap: var(--janus-space-s);
+    align-items: flex-start;
+    z-index: 100;
+}
+
+.bottom-right-controls {
+    position: absolute;
+    bottom: var(--janus-space-l);
+    right: var(--janus-space-l);
+    display: flex;
+    flex-direction: column;
+    gap: var(--janus-space-s);
+    align-items: flex-end;
+    z-index: 100;
+}
+
+/* Disable default context menu */
+.workflow-designer, .workflow-designer * {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.workflow-designer {
+    -webkit-context-menu: none;
+    -moz-context-menu: none;
+    context-menu: none;
+}
+
+.canvas-workspace {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--janus-color-background-canvas);
+    cursor: grab;
+    /* 确保画布内容正确变换 */
+    transform-origin: 0 0;
+}
+
+.canvas-workspace.panning {
+    cursor: grabbing;
+}
+
+.canvas-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    width: 100%;
+    height: 100%;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* 禁用中键点击的默认行为 */
+.canvas * {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* 工作空间背景网格 */
+.workspace-background-layer {
+    position: absolute;
+    background-image: radial-gradient(circle at 1px 1px, rgba(128, 128, 128, 0.15) 1px, transparent 0);
+    background-size: 20px 20px;
+    pointer-events: none;
+}
+
+/* 画布网格背景跟随变换 */
+.canvas-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle at 1px 1px, rgba(128, 128, 128, 0.15) 1px, transparent 0);
+    background-size: 20px 20px;
+    pointer-events: none;
+}
+
+/* 画布缩放和平移的平滑过渡 */
+.canvas-content.smooth-transition {
+    transition: transform 0.1s ease-out;
+}
+
+/* 缩放时的视觉反馈 */
+.canvas-content.zooming {
+    transition: transform 0.05s ease-out;
+}
+
+/* 防止在拖拽时出现文本选择 */
+.canvas-content.dragging,
+.canvas-content.panning {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+}
+
+/* 优化节点在缩放时的渲染 */
+.node {
+    position: absolute;
+    background: var(--janus-color-background-panel);
+    border-radius: var(--janus-radius-l);
+    border: 1px solid var(--janus-color-border-default);
+    box-shadow: var(--janus-shadow-node);
+    display: flex;
+    align-items: center;
+    padding: var(--janus-space-m) var(--janus-space-l);
+    cursor: grab;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, background-color 0.3s ease;
+    min-width: 180px;
+    user-select: none;
+    /* 优化在不同缩放级别下的渲染 */
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* 缩放级别的视觉优化 */
+@media (min-resolution: 2dppx) {
+    .canvas-content {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+/* 画布交互时的性能优化 */
+.canvas-content.interacting {
+    will-change: transform;
+}
+
+.canvas-content.interacting .node {
+    will-change: transform;
+}
+
+.node.dragging {
+    cursor: grabbing;
+    box-shadow: var(--janus-shadow-node-dragging);
+    z-index: 100;
+    /* 拖拽时的视觉优化 */
+    opacity: 0.9;
+    transform: scale(1.02);
+    transition: opacity 0.1s ease, transform 0.1s ease;
+}
+
+.node:active {
+    cursor: grabbing;
+}
+
+.node.selected {
+    border-color: var(--janus-color-border-interactive);
+    box-shadow: 0 0 0 2px var(--janus-color-accent-glow);
+}
+
+.node.active {
+    border-color: var(--janus-color-accent-primary);
+    box-shadow: 0 0 0 3px var(--janus-color-accent-glow);
+}
+
+.node-icon-area {
+    margin-right: var(--janus-space-l);
+    color: var(--janus-color-text-secondary);
+}
+
+.node-content-area {
+    display: flex;
+    flex-direction: column;
+}
+
+.node-title {
+    font-weight: var(--janus-font-weight-bold);
+    color: var(--janus-color-text-primary);
+    font-size: var(--janus-font-size-m);
+}
+
+.node-type {
+    font-size: var(--janus-font-size-s);
+    color: var(--janus-color-text-secondary);
+}
+
+/* Node-specific styles */
+.node[data-node-type="StartNode"] .node-icon-area { background-color: var(--color-accent-green); }
+.node[data-node-type="EndNode"] .node-icon-area { background-color: var(--color-accent-red); }
+.node[data-node-type="HttpRequest"] .node-icon-area { background-color: var(--color-accent-blue); }
+.node[data-node-type="CodeLogic"] .node-icon-area { background-color: var(--color-accent-purple); }
+
+.toolbar {
+    position: absolute;
+    top: var(--janus-space-l);
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--janus-color-background-panel);
+    padding: var(--janus-space-s);
+    border-radius: var(--janus-radius-xl);
+    box-shadow: var(--janus-shadow-panel);
+    border: 1px solid var(--janus-color-border-default);
+    display: flex;
+    gap: var(--janus-space-s);
+    z-index: 10;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    /* 确保工具栏不受画布变换影响 */
+    pointer-events: auto;
+}
+
+.toolbar button {
+    background-color: var(--janus-color-background-interactive);
+    color: var(--janus-color-text-secondary);
+    border: none;
+    padding: var(--janus-space-s) var(--janus-space-l);
+    border-radius: var(--janus-radius-m);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    font-size: var(--janus-font-size-m);
+}
+
+.toolbar button:hover:not(:disabled) {
+    background-color: var(--janus-color-background-interactive-hover);
+    color: var(--janus-color-text-primary);
+}
+
+.toolbar button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.loading {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2em;
+    color: var(--janus-color-text-secondary);
+}
+
+.context-menu-item {
+    padding: var(--janus-space-s);
+    cursor: pointer;
+    border-radius: var(--janus-radius-s);
+    transition: background-color 0.2s;
+    user-select: none;
+}
+
+.context-menu-item:hover {
+    background-color: var(--janus-color-background-interactive);
+}
+
+.settings-fab {
+    position: fixed;
+    bottom: var(--janus-space-l);
+    left: var(--janus-space-l);
+    z-index: 100;
+}
+
+.settings-fab-top-right {
+    position: absolute;
+    top: var(--janus-space-l);
+    right: var(--janus-space-l);
+}
+
+.settings-button {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: var(--janus-color-background-panel);
+    color: var(--janus-color-text-primary);
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: var(--janus-shadow-panel);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.settings-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* 缩放指示器 */
+.zoom-indicator {
+    position: fixed;
+    bottom: var(--janus-space-l);
+    right: var(--janus-space-l);
+    background-color: var(--janus-color-background-panel);
+    color: var(--janus-color-text-secondary);
+    padding: var(--janus-space-s) var(--janus-space-m);
+    border-radius: var(--janus-radius-m);
+    font-size: var(--janus-font-size-s);
+    font-family: monospace;
+    border: 1px solid var(--janus-color-border-default);
+    box-shadow: var(--janus-shadow-panel);
+    z-index: 100;
+    user-select: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.zoom-indicator.visible {
+    opacity: 1;
+}
+
+/* 画布控制按钮组 - 已移至bottom-right-controls */
+
+.canvas-control-button {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--janus-radius-m);
+    border: 1px solid var(--janus-color-border-default);
+    background: var(--janus-color-background-panel);
+    color: var(--janus-color-text-primary);
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: var(--janus-shadow-panel);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+.canvas-control-button:hover {
+    background: var(--janus-color-background-interactive-hover);
+    transform: scale(1.05);
+}
+
+.canvas-control-button:active {
+    transform: scale(0.95);
+}
+
+/* 确保所有固定元素不受画布变换影响 */
+.settings-fab,
+.toolbar,
+.zoom-indicator,
+.canvas-controls {
+    pointer-events: auto;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+    .bottom-right-controls {
+        bottom: var(--janus-space-m);
+        right: var(--janus-space-m);
+    }
+    
+    .bottom-left-controls {
+        bottom: var(--janus-space-m);
+        left: var(--janus-space-m);
+    }
+    
+    .settings-fab-top-right {
+        top: var(--janus-space-m);
+        right: var(--janus-space-m);
+    }
+} 

@@ -1,0 +1,89 @@
+.canvas-controls {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--janus-space-xs);
+}
+
+.canvas-controls-group {
+    display: flex;
+    flex-direction: column;
+    background: var(--janus-color-background-panel);
+    border: 1px solid var(--janus-color-border-default);
+    border-radius: var(--janus-radius-m);
+    box-shadow: var(--janus-shadow-panel);
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+}
+
+.canvas-control-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    color: var(--janus-color-text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: var(--janus-font-size-s);
+    font-weight: 500;
+}
+
+.canvas-control-button:hover:not(:disabled) {
+    background: var(--janus-color-background-hover);
+    color: var(--janus-color-accent-primary);
+}
+
+.canvas-control-button:active:not(:disabled) {
+    background: var(--janus-color-background-active);
+    transform: scale(0.95);
+}
+
+.canvas-control-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.canvas-control-button.zoom-display {
+    font-size: 10px;
+    font-weight: 600;
+    width: 40px;
+    min-width: 40px;
+    line-height: 1;
+}
+
+.canvas-control-button.zoom-display:hover {
+    background: var(--janus-color-background-hover);
+    color: var(--janus-color-text-primary);
+}
+
+/* Add separator between buttons in a group */
+.canvas-controls-group .canvas-control-button:not(:last-child) {
+    border-bottom: 1px solid var(--janus-color-border-subtle);
+}
+
+/* SVG icons */
+.canvas-control-button svg {
+    pointer-events: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .canvas-controls {
+        bottom: var(--janus-space-m);
+        right: var(--janus-space-m);
+    }
+    
+    .canvas-control-button {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .canvas-control-button.zoom-display {
+        width: 36px;
+        min-width: 36px;
+        font-size: 9px;
+    }
+}

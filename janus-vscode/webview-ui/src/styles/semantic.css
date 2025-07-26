@@ -1,0 +1,216 @@
+/*
+ * Janus UI - 语义化CSS变量定义
+ * 
+ * 此文件定义了所有Janus UI系统使用的语义化CSS变量
+ * 这些变量表示的是UI元素的"用途"而非"外观"
+ * 具体的值将在主题文件中定义
+ */
+
+:root {
+  /* ======================================== */
+  /*             Color: Background            */
+  /* ======================================== */
+  
+  /* 主要背景色 - 用于应用的主体背景 */
+  --janus-color-background-primary: initial;
+  
+  /* 面板背景色 - 用于侧边栏、弹窗、卡片等浮动元素 */
+  --janus-color-background-panel: initial;
+  
+  /* 画布背景色 - 用于工作区域背景 */
+  --janus-color-background-canvas: initial;
+  
+  /* 输入框背景色 */
+  --janus-color-background-input: initial;
+  
+  /* 可交互元素背景色 - 按钮、链接等 */
+  --janus-color-background-interactive: initial;
+  --janus-color-background-interactive-hover: initial;
+  --janus-color-background-interactive-active: initial;
+  
+  /* 遮罩背景色 - 用于模态框背景等 */
+  --janus-color-background-overlay: initial;
+  
+  /* ======================================== */
+  /*             Color: Text                  */
+  /* ======================================== */
+  
+  /* 主要文字颜色 */
+  --janus-color-text-primary: initial;
+  
+  /* 次要文字颜色 - 用于描述性文字 */
+  --janus-color-text-secondary: initial;
+  
+  /* 占位符文字颜色 */
+  --janus-color-text-placeholder: initial;
+  
+  /* 强调文字颜色 */
+  --janus-color-text-accent: initial;
+  
+  /* 禁用状态文字颜色 */
+  --janus-color-text-disabled: initial;
+  
+  /* 反色文字 - 用于深色背景上的文字 */
+  --janus-color-text-inverse: initial;
+  
+  /* ======================================== */
+  /*             Color: Border                */
+  /* ======================================== */
+  
+  /* 默认边框颜色 */
+  --janus-color-border-default: initial;
+  
+  /* 可交互元素边框颜色 */
+  --janus-color-border-interactive: initial;
+  --janus-color-border-interactive-hover: initial;
+  
+  /* 聚焦状态边框颜色 */
+  --janus-color-border-focus: initial;
+  
+  /* 分割线颜色 */
+  --janus-color-border-divider: initial;
+  
+  /* ======================================== */
+  /*             Color: Accent                */
+  /* ======================================== */
+  
+  /* 主强调色 */
+  --janus-color-accent-primary: initial;
+  --janus-color-accent-primary-hover: initial;
+  
+  /* 次要强调色 */
+  --janus-color-accent-secondary: initial;
+  
+  /* 渐变强调色 */
+  --janus-color-accent-gradient: initial;
+  
+  /* 辉光效果 */
+  --janus-color-accent-glow: initial;
+  
+  /* ======================================== */
+  /*             Color: Functional            */
+  /* ======================================== */
+  
+  /* 成功状态 */
+  --janus-color-functional-success: initial;
+  --janus-color-functional-success-hover: initial;
+  --janus-color-functional-success-text: initial;
+  
+  /* 警告状态 */
+  --janus-color-functional-warning: initial;
+  --janus-color-functional-warning-hover: initial;
+  --janus-color-functional-warning-text: initial;
+  
+  /* 错误/危险状态 */
+  --janus-color-functional-danger: initial;
+  --janus-color-functional-danger-hover: initial;
+  --janus-color-functional-danger-text: initial;
+  
+  /* 信息状态 */
+  --janus-color-functional-info: initial;
+  --janus-color-functional-info-hover: initial;
+  --janus-color-functional-info-text: initial;
+  
+  /* ======================================== */
+  /*             Spacing                      */
+  /* ======================================== */
+  
+  /* 基于4px网格系统的间距 */
+  --janus-space-xs: initial;    /* 4px */
+  --janus-space-s: initial;     /* 8px */
+  --janus-space-m: initial;     /* 12px */
+  --janus-space-l: initial;     /* 16px */
+  --janus-space-xl: initial;    /* 24px */
+  --janus-space-xxl: initial;   /* 32px */
+  --janus-space-xxxl: initial;  /* 48px */
+  
+  /* ======================================== */
+  /*             Border Radius                */
+  /* ======================================== */
+  
+  --janus-radius-s: initial;    /* 4px - 小圆角 */
+  --janus-radius-m: initial;    /* 6px - 中等圆角 */
+  --janus-radius-l: initial;    /* 8px - 大圆角 */
+  --janus-radius-xl: initial;   /* 12px - 超大圆角 */
+  --janus-radius-round: initial; /* 50% - 完全圆形 */
+  
+  /* ======================================== */
+  /*             Typography                   */
+  /* ======================================== */
+  
+  /* 字体族 */
+  --janus-font-family: initial;
+  --janus-font-family-mono: initial;
+  
+  /* 字号 */
+  --janus-font-size-xs: initial;  /* 10px */
+  --janus-font-size-s: initial;   /* 12px */
+  --janus-font-size-m: initial;   /* 14px */
+  --janus-font-size-l: initial;   /* 16px */
+  --janus-font-size-xl: initial;  /* 18px */
+  --janus-font-size-xxl: initial; /* 20px */
+  
+  /* 字重 */
+  --janus-font-weight-light: initial;   /* 300 */
+  --janus-font-weight-regular: initial; /* 400 */
+  --janus-font-weight-medium: initial;  /* 500 */
+  --janus-font-weight-bold: initial;    /* 600 */
+  --janus-font-weight-black: initial;   /* 700 */
+  
+  /* 行高 */
+  --janus-line-height-tight: initial;  /* 1.2 */
+  --janus-line-height-normal: initial; /* 1.4 */
+  --janus-line-height-relaxed: initial; /* 1.6 */
+  
+  /* ======================================== */
+  /*             Shadows                      */
+  /* ======================================== */
+  
+  /* 面板阴影 */
+  --janus-shadow-panel: initial;
+  
+  /* 节点阴影 */
+  --janus-shadow-node: initial;
+  --janus-shadow-node-hover: initial;
+  --janus-shadow-node-dragging: initial;
+  
+  /* 按钮阴影 */
+  --janus-shadow-button: initial;
+  --janus-shadow-button-hover: initial;
+  
+  /* 输入框阴影 */
+  --janus-shadow-input-focus: initial;
+  
+  /* ======================================== */
+  /*             Transitions                  */
+  /* ======================================== */
+  
+  /* 标准过渡效果 */
+  --janus-transition-fast: initial;   /* 0.15s */
+  --janus-transition-normal: initial; /* 0.25s */
+  --janus-transition-slow: initial;   /* 0.35s */
+  
+  /* ======================================== */
+  /*             Z-Index                      */
+  /* ======================================== */
+  
+  --janus-z-index-dropdown: initial;   /* 1000 */
+  --janus-z-index-sticky: initial;     /* 1020 */
+  --janus-z-index-fixed: initial;      /* 1030 */
+  --janus-z-index-modal-backdrop: initial; /* 1040 */
+  --janus-z-index-modal: initial;      /* 1050 */
+  --janus-z-index-popover: initial;    /* 1060 */
+  --janus-z-index-tooltip: initial;    /* 1070 */
+  --janus-z-index-toast: initial;      /* 1080 */
+  
+  /* ======================================== */
+  /*             Glassmorphism                */
+  /* ======================================== */
+  
+  /* 玻璃拟态专用变量 */
+  --janus-glass-background: initial;
+  --janus-glass-backdrop-filter: initial;
+  --janus-glass-border: initial;
+  --janus-glass-shadow: initial;
+  --janus-glass-overlay: initial;
+}

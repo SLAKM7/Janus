@@ -1,0 +1,43 @@
+.minimap-container {
+    position: relative;
+    background: var(--janus-color-background-panel);
+    border: 1px solid var(--janus-color-border-default);
+    border-radius: var(--janus-radius-m);
+    padding: var(--janus-space-s);
+    box-shadow: var(--janus-shadow-panel);
+    backdrop-filter: blur(8px);
+}
+
+.minimap {
+    position: relative;
+    background: var(--janus-color-background-subtle);
+    border: 1px solid var(--janus-color-border-subtle);
+    border-radius: var(--janus-radius-s);
+    cursor: crosshair;
+    overflow: hidden;
+}
+
+.minimap-node {
+    position: absolute;
+    background: var(--janus-color-accent-primary);
+    border: 1px solid var(--janus-color-border-accent);
+    border-radius: calc(var(--janus-radius-s) / 2);
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.minimap-viewport {
+    position: absolute;
+    border: 2px solid var(--janus-color-functional-info);
+    background: rgba(var(--janus-color-functional-info-rgb), 0.1);
+    border-radius: var(--janus-radius-s);
+    pointer-events: none;
+    box-shadow: 0 0 8px rgba(var(--janus-color-functional-info-rgb), 0.3);
+}
+
+.minimap:hover .minimap-viewport {
+    border-color: var(--janus-color-functional-success);
+    background: rgba(var(--janus-color-functional-success-rgb), 0.15);
+    box-shadow: 0 0 12px rgba(var(--janus-color-functional-success-rgb), 0.4);
+}
+
