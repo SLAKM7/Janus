@@ -15,7 +15,8 @@
             "outFiles": [
                 "${workspaceFolder}/out/**/*.js"
             ],
-            "preLaunchTask": "完整构建"
+            "preLaunchTask": "build-webview",
+            "timeout": 30000
         }
     ]
 }

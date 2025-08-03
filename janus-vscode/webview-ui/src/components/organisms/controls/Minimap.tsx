@@ -1,6 +1,7 @@
 import React from 'react';
 import { useWorkflowStore } from '@/store/workflowStore';
 import { useUIStore } from '@/store/uiStore';
+import './Minimap.css';
 
 interface MinimapProps {
   containerSize: { width: number; height: number };
@@ -54,16 +55,12 @@ export const Minimap: React.FC<MinimapProps> = ({ containerSize }) => {
 
   return (
     <div className="minimap-container">
+      <div className="minimap-label">缩略图</div>
       <div
         className="minimap-canvas"
         style={{
           width: minimapWidth,
           height: minimapHeight,
-          background: 'var(--janus-color-background-secondary)',
-          border: '1px solid var(--janus-color-border-default)',
-          borderRadius: 'var(--janus-radius-m)',
-          position: 'relative',
-          cursor: 'pointer',
         }}
         onClick={handleMinimapClick}
       >
@@ -71,30 +68,24 @@ export const Minimap: React.FC<MinimapProps> = ({ containerSize }) => {
         {nodes.map(node => (
           <div
             key={node.id}
+            className="minimap-node"
             style={{
-              position: 'absolute',
               left: padding + (node.position.x - bounds.minX) * scale,
               top: padding + (node.position.y - bounds.minY) * scale,
               width: Math.max(2, 200 * scale),
               height: Math.max(1, 80 * scale),
-              background: 'var(--janus-color-accent-primary)',
-              borderRadius: '1px',
-              opacity: 0.8,
             }}
           />
         ))}
 
         {/* Viewport */}
         <div
+          className="minimap-viewport"
           style={{
-            position: 'absolute',
             left: padding + (-pan.x / zoom - bounds.minX) * scale,
             top: padding + (-pan.y / zoom - bounds.minY) * scale,
             width: viewportWidth * scale,
             height: viewportHeight * scale,
-            border: '2px solid var(--janus-color-accent-secondary)',
-            background: 'rgba(99, 102, 241, 0.1)',
-            pointerEvents: 'none',
           }}
         />
       </div>

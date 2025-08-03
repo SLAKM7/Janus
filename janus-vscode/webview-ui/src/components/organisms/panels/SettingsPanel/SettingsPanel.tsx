@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import type { WorkflowSettings } from '@/types';
 import { vscode } from '@/lib/vscode';
-import '@/components/CreateNodePanel/CreateNodePanel.css';
+import '@/components/organisms/panels/CreateNodePanel/CreateNodePanel.css';
 
 interface SettingsPanelProps {
   isOpen: boolean;

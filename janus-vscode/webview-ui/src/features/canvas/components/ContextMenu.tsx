@@ -52,11 +52,11 @@ export const ContextMenu: React.FC = () => {
     
     const pastePosition = { x: mousePosition.x || 200, y: mousePosition.y || 200 };
     
-    // Ensure boundaries
-    const minX = 0;
-    const maxX = 4000 - nodeWidth;
-    const minY = 0;
-    const maxY = 3000 - nodeHeight;
+    // Ensure boundaries (新坐标系统：工作区 500-4500 x 500-3500)
+    const minX = 500;
+    const maxX = 4500 - nodeWidth;
+    const minY = 500;
+    const maxY = 3500 - nodeHeight;
     
     const originalMinX = Math.min(...copiedNodes.map(n => n.position.x));
     const originalMinY = Math.min(...copiedNodes.map(n => n.position.y));

@@ -1,0 +1,300 @@
+/* 节点基础样式 */
+.node {
+  position: absolute;
+  background: var(--janus-color-background-panel, #2a2a2a);
+  border: 2px solid var(--janus-color-border-default, #444);
+  border-radius: var(--janus-radius-l, 12px);
+  box-shadow: var(--janus-shadow-node, 0 4px 12px rgba(0, 0, 0, 0.15));
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(8px);
+  min-width: 180px;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  gap: var(--janus-space-m, 12px);
+  padding: var(--janus-space-m, 12px);
+  overflow: hidden;
+}
+
+.node:hover {
+  border-color: var(--janus-color-accent-primary, #007acc);
+  box-shadow: var(--janus-shadow-node-hover, 0 6px 20px rgba(0, 122, 204, 0.25));
+  transform: translateY(-2px);
+}
+
+.node.selected {
+  border-color: var(--janus-color-accent-primary, #007acc);
+  box-shadow: var(--janus-shadow-node-selected, 0 0 16px rgba(0, 122, 204, 0.4));
+  background: var(--janus-color-background-panel-selected, #1a2332);
+}
+
+.node.active {
+  border-color: var(--janus-color-functional-success, #28a745);
+  box-shadow: var(--janus-shadow-node-active, 0 0 16px rgba(40, 167, 69, 0.4));
+  animation: pulse 2s infinite;
+}
+
+.node.dragging {
+  opacity: 0.8;
+  transform: rotate(5deg) scale(1.05);
+  z-index: 1000;
+  box-shadow: var(--janus-shadow-node-dragging, 0 10px 25px rgba(0, 0, 0, 0.3));
+}
+
+.node.snap-enabled {
+  border-style: dashed;
+  animation: snap-hint 0.5s ease-in-out;
+}
+
+/* 节点图标区域 */
+.node-icon-area {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--janus-color-accent-primary, #007acc);
+  border-radius: var(--janus-radius-m, 8px);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.node-icon-area svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* 节点内容区域 */
+.node-content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--janus-space-xs, 4px);
+  min-width: 0; /* 允许文本溢出处理 */
+}
+
+/* 节点标题 */
+.node-title {
+  font-size: var(--janus-font-size-m, 14px);
+  font-weight: var(--janus-font-weight-semibold, 600);
+  color: var(--janus-color-text-primary, #f0f0f0);
+  line-height: 1.2;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 节点类型 */
+.node-type {
+  font-size: var(--janus-font-size-s, 12px);
+  color: var(--janus-color-text-secondary, #999);
+  font-weight: var(--janus-font-weight-normal, 400);
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 连接点样式 */
+.node-handles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.node-handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--janus-color-background-panel, #2a2a2a);
+  border: 2px solid var(--janus-color-accent-primary, #007acc);
+  border-radius: 50%;
+  cursor: crosshair;
+  pointer-events: auto;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.node-handle:hover {
+  transform: scale(1.3);
+  box-shadow: 0 0 8px rgba(0, 122, 204, 0.5);
+  background: var(--janus-color-accent-primary, #007acc);
+}
+
+.node-handle.source {
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.node-handle.target {
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* 节点状态指示器 */
+.node-status-indicator {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--janus-color-background-panel, #2a2a2a);
+}
+
+.node-status-indicator.running {
+  background: var(--janus-color-functional-warning, #ffc107);
+  animation: pulse 1.5s infinite;
+}
+
+.node-status-indicator.success {
+  background: var(--janus-color-functional-success, #28a745);
+}
+
+.node-status-indicator.error {
+  background: var(--janus-color-functional-danger, #dc3545);
+  animation: shake 0.5s ease-in-out;
+}
+
+/* 节点类型特定样式 */
+.node[data-node-type="input"] .node-icon-area {
+  background: var(--janus-color-functional-info, #17a2b8);
+}
+
+.node[data-node-type="output"] .node-icon-area {
+  background: var(--janus-color-functional-success, #28a745);
+}
+
+.node[data-node-type="process"] .node-icon-area {
+  background: var(--janus-color-accent-primary, #007acc);
+}
+
+.node[data-node-type="condition"] .node-icon-area {
+  background: var(--janus-color-functional-warning, #ffc107);
+}
+
+.node[data-node-type="custom"] .node-icon-area {
+  background: var(--janus-color-accent-secondary, #6366f1);
+}
+
+/* 动画效果 */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes snap-hint {
+  0%, 100% {
+    border-color: var(--janus-color-border-default, #444);
+  }
+  50% {
+    border-color: var(--janus-color-functional-info, #17a2b8);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+/* 主题适配 */
+[data-theme="daylight"] .node {
+  background: var(--janus-color-background-panel, #ffffff);
+  border-color: var(--janus-color-border-default, #e0e0e0);
+  box-shadow: var(--janus-shadow-node, 0 2px 8px rgba(0, 0, 0, 0.1));
+}
+
+[data-theme="daylight"] .node:hover {
+  box-shadow: var(--janus-shadow-node-hover, 0 4px 16px rgba(0, 122, 204, 0.15));
+}
+
+[data-theme="cyberpunk"] .node {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 100%);
+  border: 2px solid #ff00ff;
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.3), inset 0 0 20px rgba(0, 255, 255, 0.1);
+}
+
+[data-theme="cyberpunk"] .node:hover {
+  box-shadow: 0 0 30px rgba(255, 0, 255, 0.5), inset 0 0 20px rgba(0, 255, 255, 0.2);
+  border-color: #00ffff;
+}
+
+[data-theme="glassmorphism"] .node {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="liquid-glass"] .node {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .node {
+    min-width: 160px;
+    min-height: 70px;
+    padding: var(--janus-space-s, 8px);
+  }
+  
+  .node-icon-area {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  
+  .node-handle {
+    width: 16px;
+    height: 16px;
+    border-width: 3px;
+  }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+  .node {
+    border-width: 3px;
+  }
+  
+  .node.selected {
+    border-width: 4px;
+  }
+}
+
+/* 减少动画模式 */
+@media (prefers-reduced-motion: reduce) {
+  .node {
+    transition: none;
+  }
+  
+  .node.active {
+    animation: none;
+  }
+  
+  .node-status-indicator.running,
+  .node-status-indicator.error {
+    animation: none;
+  }
+}

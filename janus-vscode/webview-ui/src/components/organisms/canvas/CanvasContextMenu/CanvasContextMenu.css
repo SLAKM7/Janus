@@ -1,0 +1,59 @@
+.canvas-context-menu {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 180px;
+  font-size: 14px;
+}
+
+.context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  user-select: none;
+}
+
+.context-menu-item:hover {
+  background: var(--bg-secondary);
+}
+
+.context-menu-item:active {
+  background: var(--bg-tertiary);
+}
+
+.menu-icon {
+  font-size: 12px;
+  width: 16px;
+  text-align: center;
+}
+
+.context-menu-section {
+  border-top: 1px solid var(--border-color);
+}
+
+.context-menu-section:first-child {
+  border-top: none;
+}
+
+.context-menu-title {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.submenu-item {
+  font-size: 13px;
+  padding-left: 28px;
+}
+
+.submenu-item .menu-icon {
+  opacity: 0.7;
+}

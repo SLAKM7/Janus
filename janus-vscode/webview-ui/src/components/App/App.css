@@ -26,7 +26,7 @@ body {
     height: 100vh;
     display: flex;
     flex-direction: column;
-    background-color: var(--janus-color-background-primary);
+    background-color: var(--janus-color-background-canvas, #1e1e1e);
     color: var(--janus-color-text-primary);
     font-family: var(--janus-font-family);
     transition: background-color 0.3s ease, color 0.3s ease;
@@ -171,20 +171,8 @@ body {
     -ms-user-select: none !important;
 }
 
-/* 优化节点在缩放时的渲染 */
-.node {
-    position: absolute;
-    background: var(--janus-color-background-panel);
-    border-radius: var(--janus-radius-l);
-    border: 1px solid var(--janus-color-border-default);
-    box-shadow: var(--janus-shadow-node);
-    display: flex;
-    align-items: center;
-    padding: var(--janus-space-m) var(--janus-space-l);
-    cursor: grab;
-    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, background-color 0.3s ease;
-    min-width: 180px;
-    user-select: none;
+/* 节点样式由 Node.css 文件管理，这里只保留必要的变换优化 */
+.canvas-content .node {
     /* 优化在不同缩放级别下的渲染 */
     will-change: transform;
     backface-visibility: hidden;
@@ -204,60 +192,10 @@ body {
     will-change: transform;
 }
 
+/* 节点的交互样式由 Node.css 管理，这里只保留画布层面的优化 */
 .canvas-content.interacting .node {
     will-change: transform;
 }
-
-.node.dragging {
-    cursor: grabbing;
-    box-shadow: var(--janus-shadow-node-dragging);
-    z-index: 100;
-    /* 拖拽时的视觉优化 */
-    opacity: 0.9;
-    transform: scale(1.02);
-    transition: opacity 0.1s ease, transform 0.1s ease;
-}
-
-.node:active {
-    cursor: grabbing;
-}
-
-.node.selected {
-    border-color: var(--janus-color-border-interactive);
-    box-shadow: 0 0 0 2px var(--janus-color-accent-glow);
-}
-
-.node.active {
-    border-color: var(--janus-color-accent-primary);
-    box-shadow: 0 0 0 3px var(--janus-color-accent-glow);
-}
-
-.node-icon-area {
-    margin-right: var(--janus-space-l);
-    color: var(--janus-color-text-secondary);
-}
-
-.node-content-area {
-    display: flex;
-    flex-direction: column;
-}
-
-.node-title {
-    font-weight: var(--janus-font-weight-bold);
-    color: var(--janus-color-text-primary);
-    font-size: var(--janus-font-size-m);
-}
-
-.node-type {
-    font-size: var(--janus-font-size-s);
-    color: var(--janus-color-text-secondary);
-}
-
-/* Node-specific styles */
-.node[data-node-type="StartNode"] .node-icon-area { background-color: var(--color-accent-green); }
-.node[data-node-type="EndNode"] .node-icon-area { background-color: var(--color-accent-red); }
-.node[data-node-type="HttpRequest"] .node-icon-area { background-color: var(--color-accent-blue); }
-.node[data-node-type="CodeLogic"] .node-icon-area { background-color: var(--color-accent-purple); }
 
 .toolbar {
     position: absolute;

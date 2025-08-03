@@ -45,7 +45,9 @@ class WorkflowDesignerPanel {
             retainContextWhenHidden: true,
             localResourceRoots: [
                 vscode.Uri.joinPath(extensionUri, 'webview-ui')
-            ]
+            ],
+            enableCommandUris: false,
+            enableFindWidget: false
         });
         WorkflowDesignerPanel.currentPanel = new WorkflowDesignerPanel(panel, extensionUri, workflowFilePath);
     }
@@ -111,8 +113,8 @@ class WorkflowDesignerPanel {
       <html lang="zh-CN">
       <head>
           <meta charset="UTF-8">
-          <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${webview.cspSource} 'unsafe-inline'; script-src 'nonce-${nonce}';">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <meta name="referrer" content="no-referrer">
           <title>Janus工作流设计器</title>
       </head>
       <body>

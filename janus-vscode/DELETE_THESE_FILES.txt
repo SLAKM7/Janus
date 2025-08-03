@@ -1,0 +1,30 @@
+The following files need to be manually deleted as they are redundant test and backup files:
+
+1. D:\project\Janus\janus-vscode\webview-ui\src\components\App\AppFinal.tsx
+2. D:\project\Janus\janus-vscode\webview-ui\src\components\App\AppSimple.tsx  
+3. D:\project\Janus\janus-vscode\webview-ui\src\components\App\AppSimple.tsx.bak
+4. D:\project\Janus\janus-vscode\webview-ui\src\components\App\AppWithBasicCanvas.tsx
+5. D:\project\Janus\janus-vscode\webview-ui\src\components\App\AppWithLayeredCanvas.tsx
+6. D:\project\Janus\janus-vscode\webview-ui\src\components\App\AppWithSafeLazy.tsx
+7. D:\project\Janus\janus-vscode\webview-ui\src\App.tsx (顶层重复文件)
+8. D:\project\Janus\janus-vscode\webview-ui\src\components\LazyComponents.tsx.backup
+9. D:\project\Janus\janus-vscode\webview-ui\src\components\LazyComponentsSafe.tsx
+
+To delete these files manually:
+1. Use Windows Explorer to navigate to each file location
+2. Right-click on each file and select "Delete"
+3. Or use command prompt: del "filename"
+4. Or use PowerShell: Remove-Item "filename"
+
+Alternatively, you can use git to remove them:
+git rm webview-ui/src/components/App/AppFinal.tsx
+git rm webview-ui/src/components/App/AppSimple.tsx
+git rm webview-ui/src/components/App/AppSimple.tsx.bak
+git rm webview-ui/src/components/App/AppWithBasicCanvas.tsx
+git rm webview-ui/src/components/App/AppWithLayeredCanvas.tsx
+git rm webview-ui/src/components/App/AppWithSafeLazy.tsx
+git rm webview-ui/src/App.tsx
+git rm webview-ui/src/components/LazyComponents.tsx.backup
+git rm webview-ui/src/components/LazyComponentsSafe.tsx
+
+This file (DELETE_THESE_FILES.txt) can be deleted after the cleanup is complete.

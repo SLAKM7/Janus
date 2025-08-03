@@ -1,0 +1,169 @@
+/* Minimap 样式 */
+.minimap-container {
+  user-select: none;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.minimap-canvas {
+  background: var(--janus-color-background-secondary, #1a1a1a);
+  border: 1px solid var(--janus-color-border-default, #444);
+  border-radius: var(--janus-radius-m, 8px);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--janus-shadow-panel, 0 4px 12px rgba(0, 0, 0, 0.15));
+  overflow: hidden;
+}
+
+.minimap-canvas:hover {
+  border-color: var(--janus-color-accent-primary, #007acc);
+  box-shadow: var(--janus-shadow-panel-hover, 0 6px 20px rgba(0, 122, 204, 0.15));
+}
+
+/* Minimap 节点样式 */
+.minimap-canvas .minimap-node {
+  position: absolute;
+  background: var(--janus-color-accent-primary, #007acc);
+  border-radius: 1px;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.minimap-canvas:hover .minimap-node {
+  opacity: 1;
+}
+
+/* Minimap 视口样式 */
+.minimap-viewport {
+  position: absolute;
+  border: 2px solid var(--janus-color-accent-secondary, #6366f1);
+  background: rgba(99, 102, 241, 0.1);
+  pointer-events: none;
+  border-radius: 2px;
+  transition: all 0.1s ease;
+}
+
+/* 添加标题 */
+.minimap-label {
+  position: absolute;
+  top: -24px;
+  left: 0;
+  font-size: var(--janus-font-size-xs, 11px);
+  color: var(--janus-color-text-secondary, #999);
+  font-weight: var(--janus-font-weight-medium, 500);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* 主题适配 */
+[data-theme="daylight"] .minimap-canvas {
+  background: var(--janus-color-background-secondary, #f8f8f8);
+  border-color: var(--janus-color-border-default, #e0e0e0);
+  box-shadow: var(--janus-shadow-panel, 0 2px 8px rgba(0, 0, 0, 0.1));
+}
+
+[data-theme="daylight"] .minimap-canvas .minimap-node {
+  background: var(--janus-color-accent-primary, #007acc);
+  opacity: 0.9;
+}
+
+[data-theme="cyberpunk"] .minimap-canvas {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 100%);
+  border: 1px solid #ff00ff;
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.2);
+}
+
+[data-theme="cyberpunk"] .minimap-canvas .minimap-node {
+  background: #00ffff;
+  box-shadow: 0 0 2px #00ffff;
+}
+
+[data-theme="cyberpunk"] .minimap-viewport {
+  border-color: #ff00ff;
+  background: rgba(255, 0, 255, 0.1);
+  box-shadow: 0 0 5px rgba(255, 0, 255, 0.3);
+}
+
+[data-theme="glassmorphism"] .minimap-canvas {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="glassmorphism"] .minimap-canvas .minimap-node {
+  background: rgba(0, 122, 204, 0.8);
+  backdrop-filter: blur(2px);
+}
+
+[data-theme="liquid-glass"] .minimap-canvas {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.minimap-container {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 空状态样式 */
+.minimap-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--janus-color-text-tertiary, #666);
+  font-size: var(--janus-font-size-s, 12px);
+  font-style: italic;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .minimap-canvas {
+    width: 150px !important;
+    height: 112px !important;
+  }
+  
+  .minimap-label {
+    font-size: var(--janus-font-size-xs, 10px);
+  }
+}
+
+/* 高对比度支持 */
+@media (prefers-contrast: high) {
+  .minimap-canvas {
+    border-width: 2px;
+  }
+  
+  .minimap-viewport {
+    border-width: 3px;
+  }
+  
+  .minimap-canvas .minimap-node {
+    opacity: 1;
+  }
+}
+
+/* 减少动画支持 */
+@media (prefers-reduced-motion: reduce) {
+  .minimap-container,
+  .minimap-canvas,
+  .minimap-canvas .minimap-node,
+  .minimap-viewport {
+    animation: none;
+    transition: none;
+  }
+}

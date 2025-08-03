@@ -116,6 +116,10 @@
   --janus-transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   --janus-transition-slow: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 
+  /* Grid colors for glassmorphism theme */
+  --janus-color-grid-dot: rgba(255, 255, 255, 0.4);
+  --janus-color-grid-line: rgba(255, 255, 255, 0.15);
+
   /* Z-Index */
   --janus-z-index-dropdown: 1000;
   --janus-z-index-sticky: 1020;

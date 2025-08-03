@@ -1,0 +1,52 @@
+.implement-prompt-modal {
+  max-width: 400px;
+}
+
+.implement-prompt-content {
+  padding: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.prompt-message {
+  text-align: center;
+}
+
+.prompt-message p {
+  margin: 8px 0;
+  color: var(--text-primary);
+}
+
+.prompt-message strong {
+  color: var(--text-accent);
+}
+
+.implementation-info {
+  background: var(--bg-secondary);
+  padding: 12px;
+  border-radius: 4px;
+  border-left: 3px solid var(--accent-color);
+}
+
+.implementation-path {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.implementation-path code {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  background: var(--bg-primary);
+  padding: 2px 6px;
+  border-radius: 2px;
+  color: var(--text-accent);
+}
+
+.prompt-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}

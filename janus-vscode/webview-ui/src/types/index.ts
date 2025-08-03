@@ -3,6 +3,11 @@ export interface Position {
     y: number;
 }
 
+export interface Size {
+    width: number;
+    height: number;
+}
+
 export interface Node {
     id: string;
     type: string;
@@ -30,6 +35,7 @@ export interface Workflow {
     description?: string;
     nodes: Node[];
     edges: Edge[];
+    settings?: WorkflowSettings;
 }
 
 export interface WorkflowSettings {
@@ -60,4 +66,7 @@ export interface NodeDefinition {
     type: string;
     inputs: Parameter[];
     outputs: Parameter[];
-} 
+}
+
+// 为向后兼容性添加的类型别名
+export type ContainerSize = Size; 

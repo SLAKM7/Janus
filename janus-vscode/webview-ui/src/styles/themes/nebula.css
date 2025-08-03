@@ -60,6 +60,10 @@
   --janus-shadow-panel: 0 8px 32px rgba(0, 0, 0, 0.3);
   --janus-shadow-node: 0 4px 12px rgba(0, 0, 0, 0.2);
   --janus-shadow-node-dragging: 0 12px 48px rgba(0, 0, 0, 0.4);
+
+  /* Grid colors for nebula theme */
+  --janus-color-grid-dot: rgba(138, 43, 226, 0.4);
+  --janus-color-grid-line: rgba(138, 43, 226, 0.15);
 }
 
 /* Nebula specific input and select styles */

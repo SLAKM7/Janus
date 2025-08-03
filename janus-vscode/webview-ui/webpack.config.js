@@ -2,11 +2,12 @@ const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 module.exports = {
-  mode: 'development', // 'production' for building for production
+  mode: 'development',
   entry: './src/index.tsx',
   output: {
     path: path.resolve(__dirname, 'dist'),
     filename: 'bundle.js',
+    clean: true,
   },
   resolve: {
     extensions: ['.ts', '.tsx', '.js'],
@@ -33,4 +34,11 @@ module.exports = {
     }),
   ],
   devtool: 'source-map',
-}; 
+  optimization: {
+    splitChunks: false,
+    runtimeChunk: false,
+  },
+  performance: {
+    hints: false,
+  },
+};

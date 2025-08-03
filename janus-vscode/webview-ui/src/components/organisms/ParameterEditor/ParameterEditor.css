@@ -1,0 +1,89 @@
+.parameter-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.parameters-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.parameter-row {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 8px;
+  background: var(--bg-primary);
+}
+
+.parameter-controls {
+  display: grid;
+  grid-template-columns: 1fr 120px 1fr 80px 32px;
+  gap: 8px;
+  align-items: center;
+}
+
+.parameter-name {
+  min-width: 120px;
+}
+
+.parameter-type {
+  min-width: 100px;
+}
+
+.parameter-description {
+  min-width: 150px;
+}
+
+.parameter-checkbox {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+}
+
+.parameter-checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.parameter-remove {
+  padding: 4px;
+  min-height: 24px;
+}
+
+.parameter-children {
+  margin-top: 8px;
+  padding-left: 16px;
+  border-left: 2px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-child-button {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.add-parameter-button {
+  align-self: flex-start;
+}
+
+.level-0 {
+  margin-left: 0;
+}
+
+.level-1 {
+  margin-left: 16px;
+}
+
+.level-2 {
+  margin-left: 32px;
+}
+
+.level-3 {
+  margin-left: 48px;
+}

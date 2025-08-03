@@ -4,8 +4,19 @@ class VSCodeAPIWrapper {
     private readonly vscodeApi: WebviewApi<any> | undefined;
 
     constructor() {
+        // Only acquire VSCode API if this is the first instance
         if (typeof acquireVsCodeApi === 'function') {
-            this.vscodeApi = acquireVsCodeApi();
+            try {
+                // Check if API is already acquired by checking for presence
+                // VSCode only allows acquireVsCodeApi to be called once
+                this.vscodeApi = acquireVsCodeApi();
+            } catch (error) {
+                console.warn('VSCode API already acquired or not available:', error);
+                // In VSCode webview context, this should only happen if already acquired
+                this.vscodeApi = undefined;
+            }
+        } else {
+            console.log('Running outside VSCode webview context');
         }
     }
 

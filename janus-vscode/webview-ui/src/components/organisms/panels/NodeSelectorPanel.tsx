@@ -25,13 +25,23 @@ export const NodeSelectorPanel: React.FC<NodeSelectorPanelProps> = ({
   );
 
   const handleAddNode = (definition: any) => {
+    // 确保节点创建在工作区内 (500-4500 x 500-3500)
+    const defaultX = 2500; // 工作区中心
+    const defaultY = 2000;
+    const nodeWidth = 200;
+    const nodeHeight = 80;
+    
+    let x = mousePosition.x || defaultX;
+    let y = mousePosition.y || defaultY;
+    
+    // 约束到工作区边界
+    x = Math.max(500, Math.min(4500 - nodeWidth, x));
+    y = Math.max(500, Math.min(3500 - nodeHeight, y));
+    
     const newNode = {
       id: 'node-' + Date.now(),
       type: definition.name,
-      position: {
-        x: mousePosition.x || 200,
-        y: mousePosition.y || 200,
-      },
+      position: { x, y },
       parameters: {
         name: definition.name,
         ...Object.fromEntries(

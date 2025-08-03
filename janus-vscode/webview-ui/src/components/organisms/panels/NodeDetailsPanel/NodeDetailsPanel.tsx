@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import type { Node, NodeDefinition, Parameter } from '@/types';
 import { vscode } from '@/lib/vscode';
-import '@/components/CreateNodePanel/CreateNodePanel.css';
+import { useWorkflowStore } from '@/store/workflowStore';
+import './NodeDetailsPanel.css';
 
 interface NodeDetailsPanelProps {
   isOpen: boolean;

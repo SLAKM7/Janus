@@ -2,22 +2,22 @@ import React, { useEffect, useRef } from 'react';
 import { vscode } from '@/lib/vscode';
 import { useWorkflowStore } from '@/store/workflowStore';
 import { useUIStore } from '@/store/uiStore';
-import { Canvas } from '@/features/canvas/components/Canvas';
-import { SettingsPanel } from '@/components/organisms/panels/SettingsPanel';
-import { CreateNodePanel } from '@/components/organisms/panels/CreateNodePanel';
-import { NodeSelectorPanel } from '@/components/organisms/panels/NodeSelectorPanel';
-import { NodeDetailsPanel } from '@/components/organisms/panels/NodeDetailsPanel';
-import { CanvasControls } from '@/components/organisms/controls/CanvasControls';
-import { Minimap } from '@/components/organisms/controls/Minimap';
+import type { WorkflowSettings, Node } from '@/types';
+import { LayeredCanvas } from '@/components/Canvas/LayeredCanvas';
 import { ContextMenu } from '@/features/canvas/components/ContextMenu';
+import ThemeLoader from '@/components/ThemeLoader';
+import { 
+  LazySettingsPanel, 
+  LazyCreateNodePanel, 
+  LazyNodeSelectorPanel, 
+  LazyNodeDetailsPanel,
+  LazyCanvasControls,
+  LazyMinimap,
+  LoadingPlaceholder
+} from '@/components/LazyComponents';
 
 import '@/styles/semantic.css';
 import '@/styles/global.css';
-import '@/styles/themes/nebula.css';
-import '@/styles/themes/daylight.css';
-import '@/styles/themes/cyberpunk.css';
-import '@/styles/themes/glassmorphism.css';
-import '@/styles/themes/liquid-glass.css';
 import '@/styles/utilities.css';
 import './App.css';
 
@@ -107,23 +107,42 @@ const App: React.FC = () => {
 
   return (
     <div className="workflow-designer" data-theme={theme} ref={containerRef}>
+      <ThemeLoader theme={theme} />
       {/* Modal panels */}
-      <SettingsPanel 
+      <LazySettingsPanel 
         isOpen={isSettingsOpen}
         onClose={() => useUIStore.getState().closeSettings()}
+        onSave={(settings: WorkflowSettings) => {
+          setSettings(settings);
+          // Theme is handled separately through onThemeChange callback
+        }}
+        initialSettings={currentWorkflow?.settings || {
+          nodeDirectory: '',
+          executablePath: '',
+          templatePaths: {},
+          historyMaxSize: 50,
+          autoSave: true,
+          generateStrategy: 'create'
+        }}
         currentTheme={theme}
+        onThemeChange={(newTheme: string) => setTheme(newTheme)}
       />
-      <CreateNodePanel
+      <LazyCreateNodePanel
         isOpen={isCreateNodeOpen}
         onClose={() => useUIStore.getState().closeCreateNode()}
       />
-      <NodeDetailsPanel
+      <LazyNodeDetailsPanel
         isOpen={isNodeDetailsOpen}
         onClose={() => useUIStore.getState().closeNodeDetails()}
         node={selectedNode}
         nodeDefinition={selectedNode ? nodeDefinitions.find((def: any) => def.name === selectedNode.type) || null : null}
+        onSave={(updatedNode: Node) => {
+          // 更新节点数据
+          const updateNode = useWorkflowStore.getState().updateNode;
+          updateNode(updatedNode);
+        }}
       />
-      <NodeSelectorPanel
+      <LazyNodeSelectorPanel
         isOpen={isNodeSelectorOpen}
         onClose={() => useUIStore.getState().closeNodeSelector()}
         nodeDefinitions={nodeDefinitions}
@@ -131,7 +150,7 @@ const App: React.FC = () => {
 
       {/* Main workspace */}
       <div className="workspace-container">
-        <Canvas containerSize={containerSize} />
+        <LayeredCanvas containerSize={containerSize} />
 
         {/* UI Controls Layer */}
         <div className="ui-controls-layer">
@@ -148,12 +167,12 @@ const App: React.FC = () => {
 
           {/* Minimap in bottom left */}
           <div className="bottom-left-controls">
-            <Minimap containerSize={containerSize} />
+            <LazyMinimap containerSize={containerSize} />
           </div>
 
           {/* Canvas Controls in bottom right */}
           <div className="bottom-right-controls">
-            <CanvasControls containerSize={containerSize} />
+            <LazyCanvasControls containerSize={containerSize} />
           </div>
         </div>
 

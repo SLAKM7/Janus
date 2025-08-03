@@ -1,0 +1,125 @@
+/* Canvas 控件样式 */
+.canvas-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--janus-space-s, 8px);
+  background: var(--janus-color-background-panel, #2a2a2a);
+  border: 1px solid var(--janus-color-border-default, #444);
+  border-radius: var(--janus-radius-l, 12px);
+  padding: var(--janus-space-s, 8px);
+  box-shadow: var(--janus-shadow-panel, 0 4px 12px rgba(0, 0, 0, 0.15));
+  backdrop-filter: blur(8px);
+  user-select: none;
+}
+
+.canvas-controls .btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--janus-color-border-subtle, #555);
+  border-radius: var(--janus-radius-m, 8px);
+  color: var(--janus-color-text-secondary, #ccc);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 16px;
+}
+
+.canvas-controls .btn:hover {
+  background: var(--janus-color-background-hover, #333);
+  border-color: var(--janus-color-accent-primary, #007acc);
+  color: var(--janus-color-accent-primary, #007acc);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 122, 204, 0.2);
+}
+
+.canvas-controls .btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(0, 122, 204, 0.3);
+}
+
+.canvas-controls .btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* 主题适配 */
+[data-theme="daylight"] .canvas-controls {
+  background: var(--janus-color-background-panel, #ffffff);
+  border-color: var(--janus-color-border-default, #e0e0e0);
+  box-shadow: var(--janus-shadow-panel, 0 2px 8px rgba(0, 0, 0, 0.1));
+}
+
+[data-theme="daylight"] .canvas-controls .btn {
+  border-color: var(--janus-color-border-subtle, #d0d0d0);
+  color: var(--janus-color-text-secondary, #666);
+}
+
+[data-theme="daylight"] .canvas-controls .btn:hover {
+  background: var(--janus-color-background-hover, #f5f5f5);
+}
+
+[data-theme="cyberpunk"] .canvas-controls {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 100%);
+  border: 1px solid #ff00ff;
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.2);
+}
+
+[data-theme="cyberpunk"] .canvas-controls .btn {
+  border-color: #ff00ff;
+  color: #00ffff;
+}
+
+[data-theme="cyberpunk"] .canvas-controls .btn:hover {
+  background: rgba(255, 0, 255, 0.1);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+[data-theme="glassmorphism"] .canvas-controls {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="liquid-glass"] .canvas-controls {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.canvas-controls {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .canvas-controls {
+    flex-direction: row;
+    width: auto;
+    padding: var(--janus-space-xs, 6px);
+  }
+  
+  .canvas-controls .btn {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .canvas-controls .btn svg {
+    width: 16px;
+    height: 16px;
+  }
+}

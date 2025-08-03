@@ -125,6 +125,10 @@
   --janus-transition-normal: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --janus-transition-slow: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
+  /* Grid colors for liquid-glass theme */
+  --janus-color-grid-dot: rgba(64, 224, 208, 0.5);
+  --janus-color-grid-line: rgba(64, 224, 208, 0.2);
+
   /* Z-Index */
   --janus-z-index-dropdown: 1000;
   --janus-z-index-sticky: 1020;

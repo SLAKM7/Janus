@@ -1,7 +1,8 @@
 import React from 'react';
 import { useWorkflowStore } from '@/store/workflowStore';
 import { useUIStore } from '@/store/uiStore';
-import { Icon } from '@/components/atoms/Icon';
+import { Icon } from '@/components/atoms/Icon/Icon';
+import './CanvasControls.css';
 
 interface CanvasControlsProps {
   containerSize: { width: number; height: number };

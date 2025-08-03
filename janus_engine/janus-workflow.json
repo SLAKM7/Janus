@@ -7,8 +7,8 @@
       "id": "node-1752598297370",
       "type": "SendMail",
       "position": {
-        "x": 789,
-        "y": 574
+        "x": 2020,
+        "y": 1960
       },
       "parameters": {
         "name": "New SendMail",
@@ -19,8 +19,8 @@
       "id": "node-1752599361894",
       "type": "SendMail",
       "position": {
-        "x": 1184,
-        "y": 574
+        "x": 4500,
+        "y": 2150
       },
       "parameters": {
         "name": "SendMail",
@@ -31,8 +31,8 @@
       "id": "node-1752599430107-0",
       "type": "HttpRequest",
       "position": {
-        "x": 585,
-        "y": 568
+        "x": 1520,
+        "y": 2220
       },
       "parameters": {
         "url": "https://httpbin.org/get",
@@ -45,8 +45,8 @@
       "id": "node-1752599430107-1",
       "type": "End",
       "position": {
-        "x": 1383,
-        "y": 576
+        "x": 1540,
+        "y": 2780
       },
       "parameters": {
         "name": "End"
@@ -56,8 +56,8 @@
       "id": "node-1752600888535",
       "type": "SendMail",
       "position": {
-        "x": 985,
-        "y": 571
+        "x": 4500,
+        "y": 2980
       },
       "parameters": {
         "name": "SendMail",
@@ -68,8 +68,8 @@
       "id": "node-1752601972728-0",
       "type": "HttpRequest",
       "position": {
-        "x": 753,
-        "y": 284
+        "x": 1700,
+        "y": 2400
       },
       "parameters": {
         "url": "https://httpbin.org/get",
@@ -82,8 +82,8 @@
       "id": "node-1752602358804-0",
       "type": "HttpRequest",
       "position": {
-        "x": 1871,
-        "y": 499
+        "x": 4500,
+        "y": 3460
       },
       "parameters": {
         "url": "https://httpbin.org/get",
@@ -96,8 +96,8 @@
       "id": "node-1752602532447-0",
       "type": "HttpRequest",
       "position": {
-        "x": 1305,
-        "y": 188
+        "x": 4500,
+        "y": 2500
       },
       "parameters": {
         "url": "https://httpbin.org/get",
@@ -110,8 +110,8 @@
       "id": "node-1752602535122-0",
       "type": "HttpRequest",
       "position": {
-        "x": 2046,
-        "y": 168
+        "x": 4500,
+        "y": 3600
       },
       "parameters": {
         "url": "https://httpbin.org/get",
@@ -119,7 +119,66 @@
         "headers": {},
         "name": "HttpRequest"
       }
+    },
+    {
+      "id": "node-1754129837559",
+      "type": "SendMail",
+      "position": {
+        "x": 4500,
+        "y": 3700
+      },
+      "parameters": {
+        "name": "SendMail"
+      }
+    },
+    {
+      "id": "node-1754129840767",
+      "type": "SendMail",
+      "position": {
+        "x": 4500,
+        "y": 3220
+      },
+      "parameters": {
+        "name": "SendMail"
+      }
+    },
+    {
+      "id": "node-1754134478251-0",
+      "type": "HttpRequest",
+      "position": {
+        "x": 1920,
+        "y": 2400
+      },
+      "parameters": {
+        "url": "https://httpbin.org/get",
+        "method": "GET",
+        "headers": {},
+        "name": "HttpRequest"
+      }
+    },
+    {
+      "id": "node-1754154770462",
+      "type": "SendMail",
+      "position": {
+        "x": 1680,
+        "y": 1480
+      },
+      "parameters": {
+        "name": "SendMail"
+      }
+    },
+    {
+      "id": "node-1754210317683",
+      "type": "SendMail",
+      "position": {
+        "x": 4500,
+        "y": 3340
+      },
+      "parameters": {
+        "name": "SendMail"
+      }
     }
   ],
-  "edges": []
+  "edges": [],
+  "lastModified": "2025-08-03T13:20:10.221Z"
 }

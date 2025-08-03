@@ -56,6 +56,10 @@
   --janus-shadow-panel: 0 0 16px rgba(236, 0, 140, 0.2);
   --janus-shadow-node: 0 0 8px rgba(0, 240, 255, 0.2);
   --janus-shadow-node-dragging: 0 0 24px rgba(236, 0, 140, 0.5);
+
+  /* Grid colors for cyberpunk theme */
+  --janus-color-grid-dot: rgba(0, 240, 255, 0.3);
+  --janus-color-grid-line: rgba(0, 240, 255, 0.1);
 }
 
 /* Cyberpunk specific input and select styles */
