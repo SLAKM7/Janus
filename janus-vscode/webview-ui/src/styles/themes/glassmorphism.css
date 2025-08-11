@@ -8,6 +8,8 @@
     rgba(255, 255, 255, 0.1) 0%, 
     rgba(255, 255, 255, 0.05) 100%);
   --janus-color-background-panel: rgba(255, 255, 255, 0.15);
+  --janus-color-background: #1a1f2e;
+  --janus-color-grid-dot: rgba(255, 255, 255, 0.15);
   --janus-color-background-canvas: linear-gradient(135deg, 
     rgba(120, 119, 198, 0.3) 0%, 
     rgba(255, 195, 113, 0.3) 35%, 
@@ -17,6 +19,9 @@
   --janus-color-background-interactive-hover: rgba(255, 255, 255, 0.3);
   --janus-color-background-interactive-active: rgba(255, 255, 255, 0.4);
   --janus-color-background-overlay: rgba(0, 0, 0, 0.3);
+  --janus-color-background-secondary: rgba(255, 255, 255, 0.12);
+  --janus-color-background-tertiary: rgba(255, 255, 255, 0.08);
+  --janus-color-modal-backdrop: rgba(0, 0, 0, 0.85);
 
   /* Color: Text */
   --janus-color-text-primary: rgba(255, 255, 255, 0.98);
@@ -25,6 +30,7 @@
   --janus-color-text-accent: rgba(255, 255, 255, 1);
   --janus-color-text-disabled: rgba(255, 255, 255, 0.4);
   --janus-color-text-inverse: rgba(0, 0, 0, 0.8);
+  --janus-color-text-tertiary: rgba(255, 255, 255, 0.65);
 
   /* Color: Border */
   --janus-color-border-default: rgba(255, 255, 255, 0.2);
@@ -32,6 +38,7 @@
   --janus-color-border-interactive-hover: rgba(255, 255, 255, 0.6);
   --janus-color-border-focus: rgba(255, 255, 255, 0.8);
   --janus-color-border-divider: rgba(255, 255, 255, 0.15);
+  --janus-color-border-hover: rgba(255, 255, 255, 0.5);
 
   /* Color: Accent */
   --janus-color-accent-primary: rgba(255, 255, 255, 0.9);
@@ -68,6 +75,7 @@
   --janus-space-xxl: 32px;
   --janus-space-xxxl: 48px;
 
+  --janus-radius-xs: 4px;
   --janus-radius-s: 8px;
   --janus-radius-m: 12px;
   --janus-radius-l: 16px;
@@ -239,6 +247,20 @@
   background-repeat: no-repeat;
   padding-right: 40px;
   appearance: none;
+}
+
+/* Fix select option styling for glassmorphism */
+[data-theme='glassmorphism'] select option {
+  background: rgba(30, 35, 50, 0.95);
+  color: rgba(255, 255, 255, 0.95);
+  padding: 8px 12px;
+  border: none;
+}
+
+[data-theme='glassmorphism'] select option:hover,
+[data-theme='glassmorphism'] select option:checked {
+  background: rgba(120, 119, 198, 0.8);
+  color: rgba(255, 255, 255, 1);
 }
 
 /* Button styles for glassmorphism */

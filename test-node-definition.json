@@ -1,0 +1,28 @@
+{
+  "name": "TestActionNode",
+  "type": "TestAction",
+  "category": "action",
+  "description": "Test node for template generation",
+  "inputs": [
+    {
+      "name": "input",
+      "type": "any",
+      "description": "Input data"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "output",
+      "type": "any",
+      "description": "Output data"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "param1",
+      "type": "string",
+      "default": "test",
+      "description": "Test parameter"
+    }
+  ]
+}

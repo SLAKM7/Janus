@@ -4,20 +4,24 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--janus-color-modal-backdrop, rgba(0, 0, 0, 0.8));
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: var(--janus-z-index-modal-backdrop, 1040);
 }
 
 .modal-content {
-  background: var(--bg-primary);
-  border-radius: 8px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  background: var(--janus-color-background-primary);
+  border-radius: var(--janus-radius-l, 16px);
+  box-shadow: var(--janus-shadow-panel);
   max-height: 90vh;
   overflow: hidden;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--janus-color-border-default);
+  z-index: var(--janus-z-index-modal, 1050);
+  display: flex;
+  flex-direction: column;
 }
 
 .modal-small {
@@ -30,6 +34,12 @@
 
 .modal-large {
   width: 800px;
+  height: 70vh; /* Add fixed height for large modals like settings panel */
+}
+
+.modal-extraLarge {
+  width: 1200px;
+  max-width: 95vw;
 }
 
 .modal-header {
@@ -37,14 +47,15 @@
   justify-content: space-between;
   align-items: center;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--janus-color-border-default);
+  background: var(--janus-color-background-secondary, var(--janus-color-background-primary));
 }
 
 .modal-header h3 {
   margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--text-primary);
+  font-size: var(--janus-font-size-xl, 18px);
+  font-weight: var(--janus-font-weight-bold, 600);
+  color: var(--janus-color-text-primary);
 }
 
 .modal-close {
@@ -52,24 +63,27 @@
   border: none;
   font-size: 24px;
   cursor: pointer;
-  color: var(--text-secondary);
+  color: var(--janus-color-text-secondary);
   padding: 0;
   width: 32px;
   height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 4px;
-  transition: all 0.2s;
+  border-radius: var(--janus-radius-s, 8px);
+  transition: var(--janus-transition-fast, all 0.2s);
 }
 
 .modal-close:hover {
-  background: var(--bg-secondary);
-  color: var(--text-primary);
+  background: var(--janus-color-background-interactive);
+  color: var(--janus-color-text-primary);
 }
 
 .modal-body {
-  padding: 20px;
-  overflow-y: auto;
-  max-height: calc(90vh - 80px);
+  padding: 0;
+  overflow: hidden; /* Changed from overflow-y: auto to hidden to let child handle scroll */
+  flex: 1;
+  min-height: 0; /* Essential for flex child to allow shrinking */
+  display: flex;
+  flex-direction: column;
 }

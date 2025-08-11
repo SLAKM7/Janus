@@ -1,0 +1,33 @@
+.canvas-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.canvas-background-grid {
+  position: absolute;
+  inset: 0;
+  color: var(--janus-color-grid-dot, #d0d0d0);
+}
+
+/* 主题相关的背景样式 */
+[data-theme="nebula"] .canvas-background-grid {
+  color: rgba(147, 51, 234, 0.2);
+}
+
+[data-theme="daylight"] .canvas-background-grid {
+  color: rgba(107, 114, 128, 0.3);
+}
+
+[data-theme="cyberpunk"] .canvas-background-grid {
+  color: rgba(0, 255, 255, 0.15);
+}
+
+[data-theme="glassmorphism"] .canvas-background-grid {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="liquid-glass"] .canvas-background-grid {
+  color: rgba(59, 130, 246, 0.15);
+}

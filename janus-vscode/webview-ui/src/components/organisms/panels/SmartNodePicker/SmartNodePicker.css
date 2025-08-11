@@ -1,0 +1,337 @@
+/* n8n风格的节点选择器 */
+.smart-node-picker {
+  position: fixed;
+  width: 420px;
+  min-height: 200px;
+  max-height: 600px;
+  background: var(--janus-color-background-panel, #1e1e2e);
+  border: 1px solid var(--janus-color-border, rgba(255, 255, 255, 0.1));
+  border-radius: 8px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  z-index: 10002;
+  animation: slideUp 0.2s ease-out;
+  overflow: hidden;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 搜索栏 - n8n风格 */
+.picker-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--janus-color-border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.picker-search {
+  position: relative;
+}
+
+.picker-search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 40px;
+  background: var(--janus-color-background-input);
+  border: 2px solid transparent;
+  border-radius: 20px;
+  color: var(--janus-color-text);
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.picker-search-input:focus {
+  outline: none;
+  border-color: var(--janus-color-primary);
+  background: var(--janus-color-background-input-focus);
+}
+
+.picker-search .search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--janus-color-text-secondary);
+}
+
+.search-clear {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--janus-color-text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.search-clear:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 主体内容 */
+.picker-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+/* 节点区块 */
+.picker-section {
+  margin-bottom: 16px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--janus-color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 节点网格 - n8n风格 */
+.node-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.node-grid.compact {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* 节点卡片 - n8n风格 */
+.node-card {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+
+.node-card:hover,
+.node-card.hovered {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--janus-color-primary);
+  transform: translateY(-1px);
+}
+
+.node-card:focus {
+  outline: none;
+  border-color: var(--janus-color-primary);
+  box-shadow: 0 0 0 3px rgba(var(--janus-color-primary-rgb), 0.1);
+}
+
+.node-card.compact {
+  padding: 8px;
+}
+
+.node-card-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.node-card.compact .node-card-icon {
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+}
+
+.node-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.node-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--janus-color-text);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.node-card-description {
+  font-size: 11px;
+  color: var(--janus-color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.node-card-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 6px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+/* 手风琴 - n8n风格 */
+.node-accordion {
+  border: 1px solid var(--janus-color-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--janus-color-border);
+}
+
+.accordion-item:last-child {
+  border-bottom: none;
+}
+
+.accordion-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  color: var(--janus-color-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.accordion-header:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.category-name {
+  flex: 1;
+  text-align: left;
+  margin-left: 8px;
+}
+
+.category-count {
+  padding: 2px 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.accordion-content {
+  padding: 4px 8px 8px;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.accordion-node {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.accordion-node:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--janus-color-text-secondary);
+}
+
+.empty-state p {
+  margin: 16px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.empty-state span {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* 页脚提示 - n8n风格 */
+.picker-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--janus-color-border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.footer-hints {
+  display: flex;
+  gap: 16px;
+  font-size: 11px;
+  color: var(--janus-color-text-secondary);
+}
+
+.footer-hints kbd {
+  padding: 2px 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 10px;
+}
+
+/* 滚动条样式 */
+.picker-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.picker-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.picker-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+.picker-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}

@@ -1,0 +1,40 @@
+.form-field {
+  margin-bottom: var(--janus-space-l);
+}
+
+.form-field__label {
+  display: block;
+  margin-bottom: var(--janus-space-xs);
+  font-size: var(--janus-font-size-s);
+  font-weight: 500;
+  color: var(--janus-color-text-secondary);
+}
+
+.form-field__required {
+  color: var(--janus-color-functional-danger);
+  margin-left: var(--janus-space-xxs);
+}
+
+.form-field__input {
+  position: relative;
+}
+
+.form-field__hint {
+  margin-top: var(--janus-space-xs);
+  font-size: var(--janus-font-size-xs);
+  color: var(--janus-color-text-tertiary);
+}
+
+.form-field__error {
+  margin-top: var(--janus-space-xs);
+  font-size: var(--janus-font-size-xs);
+  color: var(--janus-color-functional-danger);
+}
+
+.form-field--error .form-field__label {
+  color: var(--janus-color-functional-danger);
+}
+
+.form-field--error .form-field__input > * {
+  border-color: var(--janus-color-functional-danger);
+}

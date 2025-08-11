@@ -1,14 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import type { Node, NodeDefinition, Parameter } from '@/types';
-import { vscode } from '@/lib/vscode';
-import { useWorkflowStore } from '@/store/workflowStore';
+import { Modal } from '@/components/molecules/Modal/Modal';
+import { FormField } from '@/components/molecules/FormField/FormField';
+import { ButtonGroup } from '@/components/molecules/ButtonGroup/ButtonGroup';
+import { Input } from '@/components/atoms/Input/Input';
+import { Button } from '@/components/atoms/Button/Button';
+import { Select } from '@/components/atoms/Select/Select';
+import type { Node } from '@/types';
 import './NodeDetailsPanel.css';
 
 interface NodeDetailsPanelProps {
   isOpen: boolean;
   onClose: () => void;
   node: Node | null;
-  nodeDefinition: NodeDefinition | null;
+  nodeDefinition: any | null;
   onSave: (updatedNode: Node) => void;
 }
 
@@ -19,284 +23,247 @@ export const NodeDetailsPanel: React.FC<NodeDetailsPanelProps> = ({
   nodeDefinition,
   onSave,
 }) => {
-  const [nodeData, setNodeData] = useState<Node | null>(null);
-  const [previousNodeData, setPreviousNodeData] = useState<any>(null);
+  const [formData, setFormData] = useState<Record<string, any>>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
     if (node) {
-      setNodeData({ ...node });
-      // 请求上一个节点的数据
-      vscode.postMessage({
-        command: 'getPreviousNodeData',
-        data: { nodeId: node.id }
+      setFormData({
+        name: node.parameters?.name || node.type,
+        ...node.parameters
       });
     }
-  }, [node, isOpen]);
+  }, [node]);
 
-  useEffect(() => {
-    const handleMessage = (message: any) => {
-      if (message.command === 'previousNodeDataResponse') {
-        setPreviousNodeData(message.data);
-      }
-    };
-
-    const removeListener = vscode.addMessageListener(handleMessage);
-    return removeListener;
-  }, []);
-
-  if (!isOpen || !node || !nodeDefinition || !nodeData) {
+  if (!isOpen || !node) {
     return null;
   }
 
-  const handleSave = () => {
-    if (nodeData) {
-      onSave(nodeData);
-      onClose();
+  const handleInputChange = (field: string, value: any) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+    // Clear error when user starts typing
+    if (errors[field]) {
+      setErrors(prev => ({ ...prev, [field]: '' }));
     }
   };
 
-  const handleParameterChange = (paramName: string, value: any) => {
-    setNodeData(prev => prev ? {
-      ...prev,
-      parameters: {
-        ...prev.parameters,
-        [paramName]: value
-      }
-    } : null);
-  };
-
-  const handleTestPreviousNode = () => {
-    vscode.postMessage({
-      command: 'executePreviousNode',
-      data: { nodeId: node.id }
-    });
-  };
-
-  const handleExportNode = () => {
-    if (!nodeDefinition) return;
+  const validateForm = (): boolean => {
+    const newErrors: Record<string, string> = {};
     
-    vscode.postMessage({
-      command: 'exportNodeTemplate',
-      data: {
-        nodeDefinition: nodeDefinition,
-        node: nodeData
-      }
-    });
+    // Validate required fields from node definition
+    if (nodeDefinition?.inputs) {
+      nodeDefinition.inputs.forEach((input: any) => {
+        if (input.required && !formData[input.name]) {
+          newErrors[input.name] = `${input.label || input.name} 是必填项`;
+        }
+      });
+    }
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
-  const renderParameterInput = (param: Parameter, value: any) => {
-    const commonStyle = {
-      width: '100%',
-      padding: 'var(--janus-space-s)',
-      borderRadius: 'var(--janus-radius-m)',
-      border: '1px solid var(--janus-color-border-default)',
-      backgroundColor: 'var(--janus-color-background-input)',
-      color: 'var(--janus-color-text-primary)',
-    };
+  const handleSave = () => {
+    if (!validateForm()) {
+      return;
+    }
 
+    const updatedNode: Node = {
+      ...node,
+      parameters: { ...formData }
+    };
+    
+    onSave(updatedNode);
+    onClose();
+  };
+
+  const renderParameterField = (param: any) => {
+    const value = formData[param.name] || param.default || '';
+    
     switch (param.type) {
-      case 'string':
-        return (
-          <input
-            type="text"
-            value={value || ''}
-            onChange={(e) => handleParameterChange(param.name, e.target.value)}
-            placeholder={param.description}
-            style={commonStyle}
-          />
-        );
-      case 'number':
-        return (
-          <input
-            type="number"
-            value={value || ''}
-            onChange={(e) => handleParameterChange(param.name, parseFloat(e.target.value) || 0)}
-            placeholder={param.description}
-            style={commonStyle}
-          />
-        );
-      case 'boolean':
-        return (
-          <label style={{ display: 'flex', alignItems: 'center', gap: 'var(--janus-space-s)' }}>
-            <input
-              type="checkbox"
-              checked={value || false}
-              onChange={(e) => handleParameterChange(param.name, e.target.checked)}
-            />
-            {param.description}
-          </label>
-        );
       case 'select':
         return (
-          <select
-            value={value || ''}
-            onChange={(e) => handleParameterChange(param.name, e.target.value)}
-            style={commonStyle}
+          <FormField
+            key={param.name}
+            label={param.label || param.name}
+            required={param.required}
+            hint={param.description}
+            error={errors[param.name]}
           >
-            <option value="">请选择...</option>
-            {/* TODO: 从参数定义中获取选项 */}
-          </select>
+            <Select
+              value={value}
+              onChange={(e) => handleInputChange(param.name, e.target.value)}
+            >
+              <option value="">请选择</option>
+              {param.options?.map((option: any) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </Select>
+          </FormField>
         );
+      
+      case 'number':
+        return (
+          <FormField
+            key={param.name}
+            label={param.label || param.name}
+            required={param.required}
+            hint={param.description}
+            error={errors[param.name]}
+          >
+            <Input
+              type="number"
+              value={value}
+              onChange={(e) => handleInputChange(param.name, parseFloat(e.target.value) || 0)}
+              min={param.min}
+              max={param.max}
+              step={param.step}
+            />
+          </FormField>
+        );
+      
+      case 'boolean':
+        return (
+          <FormField
+            key={param.name}
+            label={param.label || param.name}
+            required={param.required}
+            hint={param.description}
+            error={errors[param.name]}
+          >
+            <Select
+              value={value.toString()}
+              onChange={(e) => handleInputChange(param.name, e.target.value === 'true')}
+            >
+              <option value="true">是</option>
+              <option value="false">否</option>
+            </Select>
+          </FormField>
+        );
+      
       case 'textarea':
         return (
-          <textarea
-            value={value || ''}
-            onChange={(e) => handleParameterChange(param.name, e.target.value)}
-            placeholder={param.description}
-            rows={4}
-            style={{...commonStyle, resize: 'vertical'}}
-          />
+          <FormField
+            key={param.name}
+            label={param.label || param.name}
+            required={param.required}
+            hint={param.description}
+            error={errors[param.name]}
+          >
+            <textarea
+              className="form-textarea"
+              value={value}
+              onChange={(e) => handleInputChange(param.name, e.target.value)}
+              rows={param.rows || 3}
+              placeholder={param.placeholder}
+            />
+          </FormField>
         );
+      
       default:
         return (
-          <input
-            type="text"
-            value={JSON.stringify(value) || ''}
-            onChange={(e) => {
-              try {
-                const parsedValue = JSON.parse(e.target.value);
-                handleParameterChange(param.name, parsedValue);
-              } catch {
-                handleParameterChange(param.name, e.target.value);
-              }
-            }}
-            placeholder={param.description}
-            style={commonStyle}
-          />
+          <FormField
+            key={param.name}
+            label={param.label || param.name}
+            required={param.required}
+            hint={param.description}
+            error={errors[param.name]}
+          >
+            <Input
+              type="text"
+              value={value}
+              onChange={(e) => handleInputChange(param.name, e.target.value)}
+              placeholder={param.placeholder}
+            />
+          </FormField>
         );
     }
   };
 
   return (
-    <div className="panel-overlay" onClick={onClose}>
-      <div 
-        className="panel" 
-        onClick={e => e.stopPropagation()} 
-        style={{ 
-          maxWidth: '800px', 
-          maxHeight: '90vh', 
-          overflowY: 'auto',
-          display: 'flex',
-          flexDirection: 'column'
-        }}
-      >
-        <h2>{nodeData.parameters.name || nodeData.type} - 节点详情</h2>
-        
-        <div style={{ display: 'flex', gap: 'var(--janus-space-l)', flex: 1 }}>
-          {/* 左侧：参数配置 */}
-          <div style={{ flex: 1 }}>
-            <h3>参数配置</h3>
-            
-            <div className="form-group">
-              <label htmlFor="nodeName">节点名称</label>
-              <input
-                type="text"
-                id="nodeName"
-                value={nodeData.parameters.name || ''}
-                onChange={(e) => handleParameterChange('name', e.target.value)}
-                placeholder="节点显示名称"
-                style={{
-                  width: '100%',
-                  padding: 'var(--janus-space-s)',
-                  borderRadius: 'var(--janus-radius-m)',
-                  border: '1px solid var(--janus-color-border-default)',
-                  backgroundColor: 'var(--janus-color-background-input)',
-                  color: 'var(--janus-color-text-primary)',
-                }}
-              />
-            </div>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={`编辑节点: ${node.parameters?.name || node.type}`}
+      size="medium"
+      className="node-details-panel"
+    >
+      <div className="node-details-panel__content">
+        {/* 基本信息 */}
+        <div className="node-details-panel__section">
+          <h3 className="node-details-panel__section-title">基本信息</h3>
+          
+          <FormField label="节点ID" hint="节点的唯一标识符（只读）">
+            <Input value={node.id} disabled />
+          </FormField>
+          
+          <FormField label="节点类型" hint="节点的类型（只读）">
+            <Input value={node.type} disabled />
+          </FormField>
+          
+          <FormField 
+            label="节点名称" 
+            hint="节点的显示名称"
+            error={errors.name}
+          >
+            <Input
+              value={formData.name || ''}
+              onChange={(e) => handleInputChange('name', e.target.value)}
+              placeholder="输入节点名称"
+            />
+          </FormField>
+        </div>
 
-            {nodeDefinition.inputs.map(input => (
-              <div key={input.name} className="form-group">
-                <label htmlFor={input.name}>
-                  {input.description}
-                  {input.name === 'required' && <span style={{ color: 'var(--janus-color-functional-danger)' }}>*</span>}
-                </label>
-                {renderParameterInput(input, nodeData.parameters[input.name])}
-              </div>
+        {/* 参数配置 */}
+        {nodeDefinition?.inputs && nodeDefinition.inputs.length > 0 && (
+          <div className="node-details-panel__section">
+            <h3 className="node-details-panel__section-title">参数配置</h3>
+            {nodeDefinition.inputs.map((param: any) => renderParameterField(param))}
+          </div>
+        )}
+
+        {/* 如果没有定义，显示原始参数 */}
+        {!nodeDefinition && Object.keys(node.parameters || {}).length > 0 && (
+          <div className="node-details-panel__section">
+            <h3 className="node-details-panel__section-title">参数</h3>
+            {Object.entries(node.parameters || {}).map(([key, value]) => (
+              <FormField key={key} label={key}>
+                <Input
+                  value={formData[key] || ''}
+                  onChange={(e) => handleInputChange(key, e.target.value)}
+                />
+              </FormField>
             ))}
           </div>
+        )}
+      </div>
 
-          {/* 右侧：上一节点数据预览 */}
-          <div style={{ flex: 1 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--janus-space-m)' }}>
-              <h3>上一节点数据</h3>
-              <button
-                onClick={handleTestPreviousNode}
-                style={{
-                  background: 'var(--janus-color-accent-primary)',
-                  border: 'none',
-                  padding: 'var(--janus-space-s)',
-                  borderRadius: 'var(--janus-radius-m)',
-                  color: 'white',
-                  cursor: 'pointer',
-                  fontSize: '12px'
-                }}
-              >
-                执行上一节点
-              </button>
-            </div>
-            
-            <div 
-              style={{
-                background: 'var(--janus-color-background-canvas)',
-                border: '1px solid var(--janus-color-border-default)',
-                borderRadius: 'var(--janus-radius-m)',
-                padding: 'var(--janus-space-m)',
-                maxHeight: '400px',
-                overflowY: 'auto',
-                fontFamily: 'var(--janus-font-family-mono, monospace)',
-                fontSize: '12px'
-              }}
-            >
-              {previousNodeData ? (
-                <pre style={{ margin: 0, whiteSpace: 'pre-wrap' }}>
-                  {JSON.stringify(previousNodeData, null, 2)}
-                </pre>
-              ) : (
-                <div style={{ 
-                  color: 'var(--janus-color-text-secondary)',
-                  fontStyle: 'italic',
-                  textAlign: 'center',
-                  padding: 'var(--janus-space-xl)'
-                }}>
-                  暂无数据，点击"执行上一节点"获取数据
-                </div>
-              )}
-            </div>
-
-            {/* 输出预览 */}
-            <h4 style={{ marginTop: 'var(--janus-space-l)', marginBottom: 'var(--janus-space-m)' }}>预期输出</h4>
-            <div style={{ fontSize: '12px', color: 'var(--janus-color-text-secondary)' }}>
-              {nodeDefinition.outputs.map(output => (
-                <div key={output.name} style={{ marginBottom: 'var(--janus-space-s)' }}>
-                  <strong>{output.name}</strong> ({output.type}): {output.description}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="panel-buttons" style={{ marginTop: 'var(--janus-space-l)' }}>
-          <button onClick={onClose} className="secondary">取消</button>
-          <button 
-            onClick={handleExportNode}
-            style={{
-              background: 'var(--janus-color-accent-secondary, #6366f1)',
-              border: 'none',
-              padding: 'var(--janus-space-s) var(--janus-space-l)',
-              borderRadius: 'var(--janus-radius-m)',
-              color: 'white',
-              cursor: 'pointer',
-              fontSize: 'var(--janus-font-size-m)',
-              fontWeight: 'var(--janus-font-weight-medium)'
+      <div className="node-details-panel__footer">
+        <ButtonGroup align="space-between">
+          <Button 
+            variant="danger" 
+            onClick={() => {
+              if (confirm('确定要删除这个节点吗？')) {
+                // Handle delete
+                onClose();
+              }
             }}
           >
-            导出模板
-          </button>
-          <button onClick={handleSave} className="primary">保存更改</button>
-        </div>
+            删除节点
+          </Button>
+          
+          <ButtonGroup>
+            <Button variant="secondary" onClick={onClose}>
+              取消
+            </Button>
+            <Button variant="primary" onClick={handleSave}>
+              保存更改
+            </Button>
+          </ButtonGroup>
+        </ButtonGroup>
       </div>
-    </div>
+    </Modal>
   );
 };

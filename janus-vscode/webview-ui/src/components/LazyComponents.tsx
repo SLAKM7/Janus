@@ -93,11 +93,12 @@ const createSafeLazyComponent = (importFn: () => Promise<any>, componentName: st
   );
 };
 
-// 优化后的懒加载组件导出
+// 优化后的懒加载组件导出 - 统一版本
 export const LazySettingsPanel = createSafeLazyComponent(
   () => import('@/components/organisms/panels/SettingsPanel/SettingsPanel').then(module => ({ default: module.SettingsPanel })),
   'SettingsPanel'
 );
+
 
 export const LazyCreateNodePanel = createSafeLazyComponent(
   () => import('@/components/organisms/panels/CreateNodePanel/CreateNodePanel').then(module => ({ default: module.CreateNodePanel })),
@@ -115,12 +116,12 @@ export const LazyNodeDetailsPanel = createSafeLazyComponent(
 );
 
 export const LazyCanvasControls = createSafeLazyComponent(
-  () => import('@/components/organisms/controls/CanvasControls').then(module => ({ default: module.CanvasControls })),
+  () => import('@/components/Canvas/layers/CanvasControls').then(module => ({ default: module.CanvasControls })),
   'CanvasControls'
 );
 
 export const LazyMinimap = createSafeLazyComponent(
-  () => import('@/components/organisms/controls/Minimap').then(module => ({ default: module.Minimap })),
+  () => import('@/components/Canvas/layers/CanvasMinimap').then(module => ({ default: module.CanvasMinimap })),
   'Minimap'
 );
 

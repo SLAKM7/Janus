@@ -1,0 +1,67 @@
+/* Connection.css */
+.connection {
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.connection__path {
+  transition: stroke 0.2s, stroke-width 0.2s;
+}
+
+.connection:hover .connection__path {
+  stroke-width: 3;
+  filter: brightness(1.2);
+}
+
+.connection--selected .connection__path {
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px rgba(100, 200, 255, 0.6));
+}
+
+.connection--animated .connection__path {
+  stroke-dasharray: 5 5;
+  animation: dash 1s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+.connection__highlight {
+  pointer-events: none;
+}
+
+.connection__delete {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ff4444;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.connection__delete:hover {
+  background: #ff6666;
+  transform: scale(1.1);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* 临时连接线（拖拽时） */
+.connection--temp {
+  pointer-events: none;
+}
+
+.connection--temp .connection__path {
+  stroke: #999;
+  stroke-dasharray: 5 5;
+  opacity: 0.6;
+}

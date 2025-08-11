@@ -3,6 +3,7 @@
   --janus-color-background-primary: #F7F7F8;
   --janus-color-background-panel: #FFFFFF;
   --janus-color-background-canvas: #F7F7F8;
+  --janus-color-background: #FAFAFA;
   --janus-color-background-input: #FFFFFF;
   --janus-color-background-interactive: #E9E9EB;
   --janus-color-background-interactive-hover: #E1E1E3;
@@ -27,8 +28,12 @@
   --janus-color-functional-success-hover: #2DAA4C;
   --janus-color-functional-danger: #FF3B30;
   --janus-color-functional-danger-hover: #E5352A;
+  
+  /* Grid */
+  --janus-color-grid-dot: rgba(107, 114, 128, 0.3);
 
   /* Spacing & Radius */
+  --janus-radius-xs: 2px;
   --janus-radius-s: 4px;
   --janus-radius-m: 6px;
   --janus-radius-l: 8px;

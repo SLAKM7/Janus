@@ -1,0 +1,19 @@
+{
+  "theme": "nebula",
+  "nodeDirectory": "janus_engine/nodes/definitions",
+  "executablePath": "./janus.exe",
+  "templatePaths": {
+    "node": {
+      "templatePath": "janus-vscode/templates/node.go.tpl",
+      "outputPath": "janus_engine/internal/nodes/{{category}}/{{node_type}}/{{node_name}}.go",
+      "generateStrategy": "create"
+    },
+    "node_impl": {
+      "templatePath": "janus-vscode/templates/node_impl.go.tpl",
+      "outputPath": "janus_engine/internal/nodes/{{category}}/{{node_type}}/{{node_name}}_impl.go",
+      "generateStrategy": "create"
+    }
+  },
+  "historyMaxSize": 50,
+  "autoSave": true
+}

@@ -1,0 +1,24 @@
+{
+  "janusVersion": "1.0.0",
+  "name": "test",
+  "description": "test 工作流",
+  "nodes": [
+    {
+      "id": "start_1754677405630",
+      "type": "start",
+      "name": "手动触发",
+      "position": {
+        "x": 250,
+        "y": 100
+      },
+      "data": {
+        "label": "开始",
+        "description": "手动触发工作流",
+        "icon": "▶️"
+      },
+      "selected": false,
+      "draggable": true
+    }
+  ],
+  "edges": []
+}

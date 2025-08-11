@@ -1,0 +1,227 @@
+{
+  "version": "1.0.0",
+  "defaultNodes": [
+    {
+      "name": "Start",
+      "category": "trigger",
+      "description": "工作流开始节点",
+      "icon": "▶️",
+      "color": "#00b894",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "output",
+          "dataType": "signal"
+        }
+      ]
+    },
+    {
+      "name": "Manual",
+      "category": "trigger",
+      "description": "手动触发工作流",
+      "icon": "👆",
+      "color": "#00b894",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "trigger",
+          "dataType": "signal"
+        }
+      ]
+    },
+    {
+      "name": "Schedule",
+      "category": "trigger",
+      "description": "按计划定时触发",
+      "icon": "⏰",
+      "color": "#00b894",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "trigger",
+          "dataType": "signal"
+        },
+        {
+          "name": "timestamp",
+          "dataType": "string"
+        }
+      ]
+    },
+    {
+      "name": "Webhook",
+      "category": "trigger",
+      "description": "接收HTTP请求触发",
+      "icon": "🌐",
+      "color": "#00b894",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "body",
+          "dataType": "object"
+        },
+        {
+          "name": "headers",
+          "dataType": "object"
+        }
+      ]
+    },
+    {
+      "name": "HttpRequest",
+      "category": "action",
+      "description": "发送HTTP请求",
+      "icon": "🌐",
+      "color": "#0984e3",
+      "inputs": [
+        {
+          "name": "url",
+          "dataType": "string",
+          "required": true
+        },
+        {
+          "name": "method",
+          "dataType": "string",
+          "default": "GET"
+        },
+        {
+          "name": "headers",
+          "dataType": "object"
+        },
+        {
+          "name": "body",
+          "dataType": "any"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "response",
+          "dataType": "object"
+        },
+        {
+          "name": "status",
+          "dataType": "number"
+        }
+      ]
+    },
+    {
+      "name": "Database",
+      "category": "action",
+      "description": "执行数据库操作",
+      "icon": "🗄️",
+      "color": "#0984e3",
+      "inputs": [
+        {
+          "name": "query",
+          "dataType": "string",
+          "required": true
+        },
+        {
+          "name": "params",
+          "dataType": "array"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rows",
+          "dataType": "array"
+        },
+        {
+          "name": "count",
+          "dataType": "number"
+        }
+      ]
+    },
+    {
+      "name": "Transform",
+      "category": "transform",
+      "description": "转换数据格式",
+      "icon": "🔄",
+      "color": "#6c5ce7",
+      "inputs": [
+        {
+          "name": "data",
+          "dataType": "any",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "name": "Condition",
+      "category": "condition",
+      "description": "根据条件分支",
+      "icon": "❓",
+      "color": "#fdcb6e",
+      "inputs": [
+        {
+          "name": "data",
+          "dataType": "any",
+          "required": true
+        },
+        {
+          "name": "condition",
+          "dataType": "string",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "true",
+          "dataType": "any"
+        },
+        {
+          "name": "false",
+          "dataType": "any"
+        }
+      ]
+    },
+    {
+      "name": "SendMail",
+      "category": "action",
+      "description": "发送电子邮件",
+      "icon": "📧",
+      "color": "#0984e3",
+      "inputs": [
+        {
+          "name": "to",
+          "dataType": "string",
+          "required": true
+        },
+        {
+          "name": "subject",
+          "dataType": "string",
+          "required": true
+        },
+        {
+          "name": "body",
+          "dataType": "string",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "success",
+          "dataType": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "End",
+      "category": "terminator",
+      "description": "工作流结束",
+      "icon": "🏁",
+      "color": "#e17055",
+      "inputs": [
+        {
+          "name": "result",
+          "dataType": "any"
+        }
+      ],
+      "outputs": []
+    }
+  ]
+}

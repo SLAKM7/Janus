@@ -10,6 +10,10 @@ interface UIState {
   // Theme state
   theme: string;
   
+  // Recent nodes tracking
+  recentNodeTypes: string[];
+  nodeUsageStats: Map<string, number>;
+  
   // Context menu state
   contextMenu: {
     x: number;
@@ -35,6 +39,9 @@ interface UIState {
   
   // Selected node for details panel
   selectedNode: any | null;
+  
+  // Dragging state
+  isDragging: boolean;
   
   // Actions
   openSettings: () => void;
@@ -62,6 +69,7 @@ interface UIState {
   setSelectedNodeIds: (ids: string[]) => void;
   setSelectedNodeId: (id: string | null) => void;
   setSelectedNode: (node: any | null) => void;
+  setIsDragging: (isDragging: boolean) => void;
   
   // Clipboard
   copiedNodes: any[];
@@ -70,6 +78,21 @@ interface UIState {
   // Mouse tracking
   mousePosition: { x: number; y: number };
   setMousePosition: (position: { x: number; y: number }) => void;
+  
+  // Connection state
+  connectionState: {
+    isCreatingConnection: boolean;
+    sourceNodeId: string | null;
+    hoveredNodeId: string | null;
+    validTarget: boolean;
+  };
+  setConnectionState: (state: Partial<UIState['connectionState']>) => void;
+  resetConnectionState: () => void;
+  
+  // Recent nodes actions
+  addRecentNodeType: (nodeType: string) => void;
+  clearRecentNodeTypes: () => void;
+  incrementNodeUsage: (nodeType: string) => void;
 }
 
 export const useUIStore = create<UIState>((set, get) => ({
@@ -80,6 +103,10 @@ export const useUIStore = create<UIState>((set, get) => ({
   isNodeDetailsOpen: false,
   
   theme: 'nebula',
+  
+  // Recent nodes initial state
+  recentNodeTypes: [],
+  nodeUsageStats: new Map(),
   
   contextMenu: {
     x: 0,
@@ -100,9 +127,17 @@ export const useUIStore = create<UIState>((set, get) => ({
   selectedNodeIds: [],
   selectedNodeId: null,
   selectedNode: null,
+  isDragging: false,
   
   copiedNodes: [],
   mousePosition: { x: 200, y: 200 },
+  
+  connectionState: {
+    isCreatingConnection: false,
+    sourceNodeId: null,
+    hoveredNodeId: null,
+    validTarget: false,
+  },
   
   // Actions
   openSettings: () => set({ isSettingsOpen: true }),
@@ -154,7 +189,44 @@ export const useUIStore = create<UIState>((set, get) => ({
   setSelectedNodeIds: (ids) => set({ selectedNodeIds: ids }),
   setSelectedNodeId: (id) => set({ selectedNodeId: id }),
   setSelectedNode: (node) => set({ selectedNode: node }),
+  setIsDragging: (isDragging: boolean) => set({ isDragging }),
   
   setCopiedNodes: (nodes) => set({ copiedNodes: nodes }),
   setMousePosition: (position) => set({ mousePosition: position }),
+  
+  // Connection state actions
+  setConnectionState: (newState) => set((state) => ({
+    connectionState: { ...state.connectionState, ...newState }
+  })),
+  resetConnectionState: () => set({
+    connectionState: {
+      isCreatingConnection: false,
+      sourceNodeId: null,
+      hoveredNodeId: null,
+      validTarget: false,
+    }
+  }),
+  
+  // Recent nodes actions
+  addRecentNodeType: (nodeType) => set((state) => {
+    const recent = [...state.recentNodeTypes];
+    // Remove if already exists
+    const index = recent.indexOf(nodeType);
+    if (index > -1) {
+      recent.splice(index, 1);
+    }
+    // Add to beginning
+    recent.unshift(nodeType);
+    // Keep only last 10
+    return { recentNodeTypes: recent.slice(0, 10) };
+  }),
+  
+  clearRecentNodeTypes: () => set({ recentNodeTypes: [] }),
+  
+  incrementNodeUsage: (nodeType) => set((state) => {
+    const stats = new Map(state.nodeUsageStats);
+    const current = stats.get(nodeType) || 0;
+    stats.set(nodeType, current + 1);
+    return { nodeUsageStats: stats };
+  }),
 }));

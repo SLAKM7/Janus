@@ -1,0 +1,169 @@
+.port-bar {
+  position: absolute;
+  width: 12px;
+  top: 0;
+  z-index: 15;
+  cursor: crosshair;
+  /* 不对位置添加过渡 */
+  transition: width 0.2s ease;
+}
+
+.port-bar--input {
+  cursor: pointer;
+}
+
+.port-bar--output {
+  cursor: grab;
+}
+
+.port-bar--output:active,
+.port-bar--output.dragging {
+  cursor: grabbing;
+}
+
+.port-bar__track {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--port-color, rgba(0, 184, 148, 0.2)) 20%,
+    var(--port-color, rgba(0, 184, 148, 0.3)) 50%,
+    var(--port-color, rgba(0, 184, 148, 0.2)) 80%,
+    transparent 100%
+  );
+  border-radius: 4px;
+  position: relative;
+  transition: background 0.2s ease, width 0.2s ease;
+}
+
+/* 输入端口样式 */
+.port-bar--input .port-bar__track {
+  --port-color: rgba(9, 132, 227, 0.3);
+  border-left: 2px solid var(--janus-color-info, #0984e3);
+}
+
+/* 输出端口样式 */
+.port-bar--output .port-bar__track {
+  --port-color: rgba(0, 184, 148, 0.3);
+  border-right: 2px solid var(--janus-color-success, #00b894);
+}
+
+/* 悬停效果 */
+.port-bar.hovered .port-bar__track {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--port-color-hover, rgba(0, 184, 148, 0.4)) 20%,
+    var(--port-color-hover, rgba(0, 184, 148, 0.6)) 50%,
+    var(--port-color-hover, rgba(0, 184, 148, 0.4)) 80%,
+    transparent 100%
+  );
+  width: 16px;
+  margin-left: -2px;
+}
+
+.port-bar--input.hovered .port-bar__track {
+  --port-color-hover: rgba(9, 132, 227, 0.5);
+  border-left-width: 3px;
+  box-shadow: -4px 0 12px rgba(9, 132, 227, 0.4);
+}
+
+.port-bar--output.hovered .port-bar__track {
+  --port-color-hover: rgba(0, 184, 148, 0.5);
+  border-right-width: 3px;
+  box-shadow: 4px 0 12px rgba(0, 184, 148, 0.4);
+}
+
+/* 有效目标高亮 */
+.port-bar.valid-target .port-bar__track {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 255, 0, 0.3) 20%,
+    rgba(0, 255, 0, 0.5) 50%,
+    rgba(0, 255, 0, 0.3) 80%,
+    transparent 100%
+  );
+  width: 20px;
+  margin-left: -4px;
+  border-left: 3px solid #00ff00;
+  box-shadow: -4px 0 16px rgba(0, 255, 0, 0.6);
+  animation: pulse-glow 0.6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scaleX(1.1);
+  }
+}
+
+/* 连接点指示器 */
+.port-bar__indicator {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--indicator-color, #00b894);
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.port-bar--input .port-bar__indicator {
+  --indicator-color: #0984e3;
+  left: -4px;
+}
+
+.port-bar--output .port-bar__indicator {
+  --indicator-color: #00b894;
+  right: -4px;
+}
+
+.port-bar.hovered .port-bar__indicator {
+  opacity: 1;
+}
+
+/* 工具提示 */
+.port-bar__tooltip {
+  position: absolute;
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  font-size: 11px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1000;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.port-bar--input .port-bar__tooltip {
+  right: calc(100% + 8px);
+}
+
+.port-bar--output .port-bar__tooltip {
+  left: calc(100% + 8px);
+}
+
+/* 拖拽状态 */
+.port-bar.dragging .port-bar__track {
+  animation: dragging-pulse 1s ease-in-out infinite;
+}
+
+@keyframes dragging-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}

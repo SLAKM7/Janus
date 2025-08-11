@@ -1,0 +1,170 @@
+/* ============================================
+   统一的主题CSS变量系统
+   这个文件定义了所有主题通用的CSS变量
+   每个主题文件只需要覆盖这些变量的值
+   ============================================ */
+
+/* 默认主题（Nebula）*/
+:root {
+  /* 颜色系统 */
+  --theme-bg-primary: #1e1e2e;
+  --theme-bg-secondary: #2a2a3e;
+  --theme-bg-panel: rgba(255, 255, 255, 0.05);
+  --theme-bg-hover: rgba(255, 255, 255, 0.08);
+  --theme-bg-active: rgba(123, 104, 238, 0.1);
+  
+  --theme-text-primary: #ffffff;
+  --theme-text-secondary: rgba(255, 255, 255, 0.6);
+  --theme-text-tertiary: rgba(255, 255, 255, 0.4);
+  
+  --theme-border-default: rgba(255, 255, 255, 0.1);
+  --theme-border-hover: rgba(123, 104, 238, 0.3);
+  --theme-border-active: #7b68ee;
+  
+  --theme-accent-primary: #7b68ee;
+  --theme-accent-secondary: #9370db;
+  --theme-accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  
+  /* 阴影 */
+  --theme-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --theme-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.2);
+  --theme-shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.3);
+  --theme-shadow-glow: 0 0 20px rgba(123, 104, 238, 0.3);
+  
+  /* 动画 */
+  --theme-transition-fast: 0.15s ease;
+  --theme-transition-normal: 0.3s ease;
+  --theme-transition-slow: 0.5s ease;
+  
+  /* 圆角 */
+  --theme-radius-sm: 4px;
+  --theme-radius-md: 8px;
+  --theme-radius-lg: 12px;
+  --theme-radius-xl: 16px;
+  
+  /* 间距 */
+  --theme-space-xs: 4px;
+  --theme-space-sm: 8px;
+  --theme-space-md: 16px;
+  --theme-space-lg: 24px;
+  --theme-space-xl: 32px;
+  --theme-space-xxl: 48px;
+  
+  /* 特殊效果 */
+  --theme-blur: blur(10px);
+  --theme-backdrop-blur: blur(20px);
+}
+
+/* Daylight主题 */
+:root[data-theme="daylight"],
+body[data-theme="daylight"] {
+  --theme-bg-primary: #ffffff;
+  --theme-bg-secondary: #f5f7fa;
+  --theme-bg-panel: rgba(255, 255, 255, 0.9);
+  --theme-bg-hover: rgba(0, 0, 0, 0.05);
+  --theme-bg-active: rgba(52, 152, 219, 0.1);
+  
+  --theme-text-primary: #2c3e50;
+  --theme-text-secondary: #7f8c8d;
+  --theme-text-tertiary: #95a5a6;
+  
+  --theme-border-default: rgba(0, 0, 0, 0.1);
+  --theme-border-hover: rgba(52, 152, 219, 0.3);
+  --theme-border-active: #3498db;
+  
+  --theme-accent-primary: #3498db;
+  --theme-accent-secondary: #2980b9;
+  --theme-accent-gradient: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  
+  --theme-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --theme-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --theme-shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
+  --theme-shadow-glow: 0 0 20px rgba(52, 152, 219, 0.2);
+}
+
+/* Cyberpunk主题 */
+:root[data-theme="cyberpunk"],
+body[data-theme="cyberpunk"] {
+  --theme-bg-primary: #0f0c29;
+  --theme-bg-secondary: #302b63;
+  --theme-bg-panel: rgba(243, 0, 255, 0.05);
+  --theme-bg-hover: rgba(243, 0, 255, 0.1);
+  --theme-bg-active: rgba(243, 0, 255, 0.2);
+  
+  --theme-text-primary: #ffffff;
+  --theme-text-secondary: rgba(255, 255, 255, 0.8);
+  --theme-text-tertiary: rgba(255, 255, 255, 0.6);
+  
+  --theme-border-default: rgba(243, 0, 255, 0.2);
+  --theme-border-hover: rgba(243, 0, 255, 0.4);
+  --theme-border-active: #f300ff;
+  
+  --theme-accent-primary: #f300ff;
+  --theme-accent-secondary: #00ffff;
+  --theme-accent-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  
+  --theme-shadow-sm: 0 2px 8px rgba(243, 0, 255, 0.2);
+  --theme-shadow-md: 0 8px 24px rgba(243, 0, 255, 0.3);
+  --theme-shadow-lg: 0 20px 60px rgba(243, 0, 255, 0.4);
+  --theme-shadow-glow: 0 0 30px rgba(243, 0, 255, 0.5);
+}
+
+/* Glassmorphism主题 */
+:root[data-theme="glassmorphism"],
+body[data-theme="glassmorphism"] {
+  --theme-bg-primary: rgba(255, 255, 255, 0.05);
+  --theme-bg-secondary: rgba(255, 255, 255, 0.08);
+  --theme-bg-panel: rgba(255, 255, 255, 0.1);
+  --theme-bg-hover: rgba(255, 255, 255, 0.15);
+  --theme-bg-active: rgba(255, 255, 255, 0.2);
+  
+  --theme-text-primary: #ffffff;
+  --theme-text-secondary: rgba(255, 255, 255, 0.8);
+  --theme-text-tertiary: rgba(255, 255, 255, 0.6);
+  
+  --theme-border-default: rgba(255, 255, 255, 0.2);
+  --theme-border-hover: rgba(255, 255, 255, 0.3);
+  --theme-border-active: rgba(255, 255, 255, 0.4);
+  
+  --theme-accent-primary: rgba(255, 255, 255, 0.9);
+  --theme-accent-secondary: rgba(255, 255, 255, 0.7);
+  --theme-accent-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 100%);
+  
+  --theme-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --theme-shadow-md: 0 8px 32px rgba(0, 0, 0, 0.2);
+  --theme-shadow-lg: 0 20px 80px rgba(0, 0, 0, 0.3);
+  --theme-shadow-glow: 0 0 40px rgba(255, 255, 255, 0.2);
+  
+  --theme-blur: blur(10px);
+  --theme-backdrop-blur: blur(30px);
+}
+
+/* Liquid Glass主题 */
+:root[data-theme="liquid-glass"],
+body[data-theme="liquid-glass"] {
+  --theme-bg-primary: rgba(102, 126, 234, 0.05);
+  --theme-bg-secondary: rgba(118, 75, 162, 0.05);
+  --theme-bg-panel: rgba(255, 255, 255, 0.08);
+  --theme-bg-hover: rgba(255, 255, 255, 0.12);
+  --theme-bg-active: rgba(240, 147, 251, 0.2);
+  
+  --theme-text-primary: #ffffff;
+  --theme-text-secondary: rgba(255, 255, 255, 0.85);
+  --theme-text-tertiary: rgba(255, 255, 255, 0.65);
+  
+  --theme-border-default: rgba(255, 255, 255, 0.15);
+  --theme-border-hover: rgba(240, 147, 251, 0.3);
+  --theme-border-active: rgba(240, 147, 251, 0.5);
+  
+  --theme-accent-primary: #667eea;
+  --theme-accent-secondary: #f093fb;
+  --theme-accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  
+  --theme-shadow-sm: 0 4px 12px rgba(102, 126, 234, 0.15);
+  --theme-shadow-md: 0 12px 36px rgba(118, 75, 162, 0.25);
+  --theme-shadow-lg: 0 24px 72px rgba(240, 147, 251, 0.3);
+  --theme-shadow-glow: 0 0 50px rgba(240, 147, 251, 0.4);
+  
+  --theme-blur: blur(15px);
+  --theme-backdrop-blur: blur(25px);
+}

@@ -1,22 +1,27 @@
 import { create } from 'zustand';
 import { vscode } from '@/lib/vscode';
-import type { WorkflowState, Node, Edge, Workflow, WorkflowSettings, NodeDefinition } from '@/types';
+import type { WorkflowState, Node, Edge, Connection, Workflow, WorkflowSettings, NodeDefinition } from '@/types';
 
 interface WorkflowStore extends WorkflowState {
   // State
   currentWorkflow: Workflow | null;
   settings: WorkflowSettings;
   nodeDefinitions: NodeDefinition[];
+  connections: Connection[];
   
   // Actions
   setNodes: (nodes: Node[]) => void;
   setEdges: (edges: Edge[]) => void;
+  setConnections: (connections: Connection[]) => void;
   addNode: (node: Node) => void;
-  updateNode: (updates: Partial<Node>) => void;
+  updateNode: (id: string, updates: Partial<Node>) => void;
+  removeNode: (id: string) => void;
   deleteNode: (id: string) => void;
   deleteNodes: (ids: string[]) => void;
   addEdge: (edge: Edge) => void;
   deleteEdge: (id: string) => void;
+  addConnection: (connection: Connection) => void;
+  removeConnection: (id: string) => void;
   loadWorkflow: (workflow: Workflow) => void;
   setSettings: (settings: WorkflowSettings) => void;
   setNodeDefinitions: (definitions: NodeDefinition[]) => void;
@@ -51,6 +56,7 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => {
     // Initial state
     nodes: [],
     edges: [],
+    connections: [],
     currentWorkflow: null,
     settings: {},
     nodeDefinitions: [],
@@ -72,9 +78,14 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => {
       debouncedSave();
     },
     
-    updateNode: (updates) => {
+    setConnections: (connections) => {
+      set({ connections });
+      debouncedSave();
+    },
+    
+    updateNode: (id, updates) => {
       const nodes = get().nodes.map((node: Node) => 
-        node.id === updates.id ? { ...node, ...updates } : node
+        node.id === id ? { ...node, ...updates } : node
       );
       set({ nodes });
       
@@ -87,12 +98,27 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => {
       }
     },
     
+    removeNode: (id) => {
+      const nodes = get().nodes.filter((node: Node) => node.id !== id);
+      const edges = get().edges.filter((edge: Edge) => 
+        edge.source !== id && edge.target !== id
+      );
+      const connections = get().connections.filter((conn: Connection) => 
+        conn.source !== id && conn.target !== id
+      );
+      set({ nodes, edges, connections });
+      immediateSave();
+    },
+    
     deleteNode: (id) => {
       const nodes = get().nodes.filter((node: Node) => node.id !== id);
       const edges = get().edges.filter((edge: Edge) => 
         edge.source !== id && edge.target !== id
       );
-      set({ nodes, edges });
+      const connections = get().connections.filter((conn: Connection) => 
+        conn.source !== id && conn.target !== id
+      );
+      set({ nodes, edges, connections });
       immediateSave();
     },
     
@@ -101,7 +127,22 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => {
       const edges = get().edges.filter((edge: Edge) => 
         !ids.includes(edge.source) && !ids.includes(edge.target)
       );
-      set({ nodes, edges });
+      const connections = get().connections.filter((conn: Connection) => 
+        !ids.includes(conn.source) && !ids.includes(conn.target)
+      );
+      set({ nodes, edges, connections });
+      immediateSave();
+    },
+    
+    addConnection: (connection) => {
+      const connections = [...get().connections, connection];
+      set({ connections });
+      immediateSave();
+    },
+    
+    removeConnection: (id) => {
+      const connections = get().connections.filter((conn: Connection) => conn.id !== id);
+      set({ connections });
       immediateSave();
     },
     
@@ -149,11 +190,30 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => {
       set({ 
         currentWorkflow: workflow,
         nodes: adjustedNodes, 
-        edges: workflow.edges || [] 
+        edges: workflow.edges || [],
+        connections: workflow.connections || [] // 加载连接
       });
+      
+      console.log('Workflow loaded with connections:', workflow.connections?.length || 0);
     },
     
-    setSettings: (settings) => set({ settings }),
+    setSettings: (settings) => {
+      console.log('WorkflowStore setSettings called with:', settings);
+      const state = get();
+      const updatedWorkflow = state.currentWorkflow ? {
+        ...state.currentWorkflow,
+        settings
+      } : null;
+      
+      console.log('Updated workflow:', updatedWorkflow);
+      
+      set({ 
+        settings,
+        currentWorkflow: updatedWorkflow
+      });
+      
+      console.log('WorkflowStore settings updated successfully');
+    },
     setNodeDefinitions: (definitions) => set({ nodeDefinitions: definitions }),
     setSelectedNode: (node) => {
       // This is for compatibility with Canvas.tsx, actual selection is handled by UIStore
@@ -170,6 +230,7 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => {
         ...state.currentWorkflow,
         nodes: state.nodes,
         edges: state.edges,
+        connections: state.connections, // 添加连接到保存的数据中
         lastModified: new Date().toISOString()
       };
       
@@ -179,6 +240,7 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => {
       });
       
       lastSaveTime = Date.now();
+      console.log('Workflow saved with connections:', state.connections.length);
     },
   };
 });

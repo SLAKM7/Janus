@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useCallback } from 'react';
+import { CANVAS_CONFIG } from '@/constants/CanvasConstants';
 import { Node } from '@/types';
 import './Minimap.css';
 
@@ -23,12 +24,12 @@ export const Minimap: React.FC<MinimapProps> = ({
     const isDraggingRef = useRef(false);
 
     // Canvas-workspace实际尺寸常量
-    const CANVAS_WORKSPACE_WIDTH = 4000;
-    const CANVAS_WORKSPACE_HEIGHT = 3000;
+    const CANVAS_WORKSPACE_WIDTH = CANVAS_CONFIG.WORKSPACE.WIDTH;
+    const CANVAS_WORKSPACE_HEIGHT = CANVAS_CONFIG.WORKSPACE.HEIGHT;
 
-    // 缩略图边界 - 固定为canvas-workspace实际大小 (4000x3000)
+    // 缩略图边界 - 固定为canvas-workspace实际大小
     const bounds = useMemo(() => {
-        // 始终显示完整的canvas-workspace区域 (0,0) 到 (4000,3000)
+        // 始终显示完整的canvas-workspace区域
         return { minX: 0, minY: 0, maxX: CANVAS_WORKSPACE_WIDTH, maxY: CANVAS_WORKSPACE_HEIGHT, width: CANVAS_WORKSPACE_WIDTH, height: CANVAS_WORKSPACE_HEIGHT };
     }, [CANVAS_WORKSPACE_WIDTH, CANVAS_WORKSPACE_HEIGHT]);
 

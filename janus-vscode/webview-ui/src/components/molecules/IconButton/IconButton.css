@@ -1,0 +1,12 @@
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--janus-space-xs);
+}
+
+.icon-button--icon-only {
+  padding: var(--janus-space-s);
+  min-width: auto;
+  aspect-ratio: 1;
+}

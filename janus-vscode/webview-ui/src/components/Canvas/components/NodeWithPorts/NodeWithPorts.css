@@ -1,0 +1,176 @@
+.node-with-ports {
+  background: var(--janus-color-surface);
+  border: 2px solid var(--node-color, #636e72);
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  cursor: move;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.node-with-ports:hover {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.node-with-ports.selected {
+  border-color: var(--janus-color-primary);
+  box-shadow: 0 0 0 2px rgba(var(--janus-color-primary-rgb), 0.2),
+              0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.node-header {
+  padding: 8px 12px;
+  border-radius: 6px 6px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.node-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.node-badge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.node-content {
+  padding: 12px;
+  position: relative;
+}
+
+.node-description {
+  font-size: 12px;
+  color: var(--janus-color-text-secondary);
+  margin-bottom: 12px;
+}
+
+.node-ports {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.node-ports--input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.node-ports--output {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.node-ports .node-port {
+  pointer-events: all;
+}
+
+.node-port-row {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+}
+
+.node-ports--input .node-port-row {
+  left: -8px;
+  flex-direction: row;
+}
+
+.node-ports--output .node-port-row {
+  right: -8px;
+  flex-direction: row-reverse;
+}
+
+.node-port-label {
+  font-size: 11px;
+  color: var(--janus-color-text-secondary);
+  background: var(--janus-color-background);
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.node-status {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--janus-color-background);
+  border: 1px solid var(--janus-color-border);
+}
+
+.node-status--running {
+  color: var(--janus-color-warning);
+  border-color: var(--janus-color-warning);
+  animation: pulse 1.5s infinite;
+}
+
+.node-status--completed {
+  color: var(--janus-color-success);
+  border-color: var(--janus-color-success);
+}
+
+.node-status--failed {
+  color: var(--janus-color-error);
+  border-color: var(--janus-color-error);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* 节点类别样式 */
+.node-category-trigger .node-header {
+  background: linear-gradient(135deg, #00b894, #00a885);
+}
+
+.node-category-action .node-header {
+  background: linear-gradient(135deg, #0984e3, #0771c5);
+}
+
+.node-category-condition .node-header {
+  background: linear-gradient(135deg, #fdcb6e, #fcb94d);
+}
+
+.node-category-transform .node-header {
+  background: linear-gradient(135deg, #6c5ce7, #5a4dd8);
+}
+
+.node-category-terminator .node-header {
+  background: linear-gradient(135deg, #e17055, #d85f43);
+}
+
+.node-category-aggregator .node-header {
+  background: linear-gradient(135deg, #a29bfe, #918afc);
+}
+
+.node-category-splitter .node-header {
+  background: linear-gradient(135deg, #00cec9, #00b5b0);
+}

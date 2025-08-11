@@ -8,27 +8,28 @@
 			"group": "build",
 			"presentation": {
 				"echo": true,
-				"reveal": "silent",
-				"focus": false,
+				"reveal": "always",
+				"focus": true,
 				"panel": "shared",
 				"showReuseMessage": true,
-				"clear": false
+				"clear": true
 			},
 			"problemMatcher": ["$tsc"]
 		},
 		{
-			"label": "npm: watch",
-			"type": "npm",
-			"script": "watch",
-			"problemMatcher": "$tsc-watch",
-			"isBackground": true,
+			"label": "force-compile",
+			"type": "shell",
+			"command": "node",
+			"args": ["force-compile.js"],
+			"group": "build",
 			"presentation": {
-				"reveal": "never"
+				"echo": true,
+				"reveal": "always",
+				"focus": true,
+				"panel": "shared",
+				"clear": true
 			},
-			"group": {
-				"kind": "build",
-				"isDefault": true
-			}
+			"problemMatcher": []
 		},
 		{
 			"label": "build-webview",
@@ -73,11 +74,11 @@
 			}
 		},
 		{
-			"label": "完整构建",
+			"label": "build:all",
 			"dependsOrder": "sequence",
 			"dependsOn": [
-				"build-webview",
-				"npm: watch"
+				"force-compile",
+				"build-webview"
 			],
 			"group": {
 				"kind": "build",

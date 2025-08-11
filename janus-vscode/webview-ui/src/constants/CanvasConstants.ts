@@ -3,30 +3,30 @@
  */
 export const CANVAS_CONFIG = {
   WORKSPACE: {
-    WIDTH: 4000,   // 工作区宽度
-    HEIGHT: 3000,  // 工作区高度
+    WIDTH: 4800,   // 工作区宽度 (减少到合理大小)
+    HEIGHT: 3600,  // 工作区高度 (减少到合理大小)
     GRID_SIZE: 20,
     BACKGROUND_GRID_SIZE: 20,
     // 工作区边界（左上角坐标系统）
-    MIN_X: 500,    // x: 500-4500
-    MAX_X: 4500,
-    MIN_Y: 500,    // y: 500-3500  
-    MAX_Y: 3500,
+    MIN_X: 0,      // x: 0-4800
+    MAX_X: 4800,
+    MIN_Y: 0,      // y: 0-3600  
+    MAX_Y: 3600,
   },
   BACKGROUND: {
-    WIDTH: 45000,   // 背景区域宽度
-    HEIGHT: 21500,  // 背景区域高度
+    WIDTH: 6000,   // 背景区域宽度 (减少到合理大小)
+    HEIGHT: 4800,  // 背景区域高度 (减少到合理大小)
     // 背景区域边界（左上角坐标系统）
-    MIN_X: 0,      // x: 0-5000
-    MAX_X: 45000,
-    MIN_Y: 0,      // y: 0-4000
-    MAX_Y: 21500,
-    // 用户视角边界缓冲区（减少到200px，避免看到过多无关背景）
+    MIN_X: 0,      // x: 0-6000
+    MAX_X: 6000,
+    MIN_Y: 0,      // y: 0-4800
+    MAX_Y: 4800,
+    // 用户视角边界缓冲区
     VIEW_BUFFER: 200,
   },
   // 画布中心位置（左上角坐标系统）
-  CENTER_X: 22500,
-  CENTER_Y: 10750,
+  CENTER_X: 3000,
+  CENTER_Y: 2400,
   NODE: {
     WIDTH: 200,
     HEIGHT: 80,
@@ -40,8 +40,8 @@ export const CANVAS_CONFIG = {
     STEP: 0.1,
     DEFAULT: 1.0,
     WHEEL_FACTOR: 0.1,
-    // 限制用户缩放最小到能看到整个背景高度4000的视角
-    MIN_TO_SHOW_FULL_HEIGHT: (containerHeight: number) => Math.max(0.1, containerHeight / 4000),
+    // 限制用户缩放最小到能看到整个背景高度的视角
+    MIN_TO_SHOW_FULL_HEIGHT: (containerHeight: number) => Math.max(0.1, containerHeight / 2400),
     // 限制用户最大缩放，确保至少能看到一定区域
     MAX_FOR_WORKSPACE: (containerSize: { width: number; height: number }) => Math.min(
       containerSize.width / 200,   // 最少能看到200px宽度（允许更大缩放）

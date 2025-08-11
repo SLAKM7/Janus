@@ -1,0 +1,155 @@
+/* 连接线样式 */
+.connection-group {
+  cursor: pointer;
+}
+
+.connection-line {
+  transition: all 0.2s ease;
+}
+
+.connection-group:hover .connection-line,
+.connection-group:hover .connection-line-with-arrow {
+  stroke: var(--janus-color-accent-hover, #0099ff) !important;
+  stroke-width: 3;
+  filter: drop-shadow(0 2px 4px rgba(0, 153, 255, 0.4));
+}
+
+.connection-hitbox {
+  cursor: pointer;
+}
+
+.connection-hitbox:hover {
+  stroke: rgba(0, 153, 255, 0.1) !important;
+}
+
+/* 连接创建状态的样式 */
+.connection-line.creating {
+  animation: creating-pulse 1s ease-in-out infinite;
+}
+
+@keyframes creating-pulse {
+  0%, 100% {
+    stroke-dasharray: 5,5;
+    opacity: 0.8;
+  }
+  50% {
+    stroke-dasharray: 10,2;
+    opacity: 1;
+  }
+}
+
+/* 节点处于连接状态时的样式增强 */
+.node.connection-source .node-handle.source {
+  background: var(--janus-color-accent-primary, #007acc);
+  transform: translateY(-50%) scale(1.4);
+  box-shadow: 0 0 12px rgba(0, 122, 204, 0.6);
+  border-color: var(--janus-color-background-panel, #2a2a2a);
+  z-index: 20;
+}
+
+.node.connection-target .node-handle.target {
+  background: var(--janus-color-functional-success, #28a745);
+  transform: translateY(-50%) scale(1.4);
+  box-shadow: 0 0 12px rgba(40, 167, 69, 0.6);
+  border-color: var(--janus-color-background-panel, #2a2a2a);
+  z-index: 20;
+}
+
+.node.connection-invalid .node-handle.target {
+  background: var(--janus-color-functional-danger, #dc3545);
+  transform: translateY(-50%) scale(1.2);
+  box-shadow: 0 0 8px rgba(220, 53, 69, 0.6);
+  border-color: var(--janus-color-background-panel, #2a2a2a);
+}
+
+/* 连接手柄的悬停效果增强 */
+.node-handle:hover {
+  transform: translateY(-50%) scale(1.5) !important;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.node-handle.source:hover {
+  background: var(--janus-color-accent-primary, #007acc);
+  box-shadow: 0 0 16px rgba(0, 122, 204, 0.8);
+}
+
+.node-handle.target:hover {
+  background: var(--janus-color-functional-success, #28a745);
+  box-shadow: 0 0 16px rgba(40, 167, 69, 0.8);
+}
+
+/* 连接箭头样式 */
+.connection-arrow {
+  fill: var(--janus-color-accent-primary, #007acc);
+  filter: drop-shadow(0 1px 2px rgba(0, 122, 204, 0.3));
+}
+
+/* 主题适配 */
+[data-theme="daylight"] .connection-line {
+  stroke: var(--janus-color-accent-primary, #0066cc);
+}
+
+[data-theme="cyberpunk"] .connection-line {
+  stroke: #00ffff;
+  filter: drop-shadow(0 0 4px rgba(0, 255, 255, 0.5));
+}
+
+[data-theme="cyberpunk"] .connection-group:hover .connection-line,
+[data-theme="cyberpunk"] .connection-group:hover .connection-line-with-arrow {
+  stroke: #ff00ff;
+  filter: drop-shadow(0 0 6px rgba(255, 0, 255, 0.7));
+}
+
+[data-theme="glassmorphism"] .connection-line {
+  stroke: rgba(255, 255, 255, 0.6);
+  filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.1));
+}
+
+[data-theme="liquid-glass"] .connection-line {
+  stroke: rgba(255, 255, 255, 0.7);
+  filter: drop-shadow(0 1px 3px rgba(255, 255, 255, 0.2));
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .connection-line {
+    stroke-width: 3;
+  }
+  
+  .connection-group:hover .connection-line,
+  .connection-group:hover .connection-line-with-arrow {
+    stroke-width: 4;
+  }
+  
+  .connection-hitbox {
+    stroke-width: 16;
+  }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+  .connection-line {
+    stroke-width: 3;
+    stroke: #000000;
+  }
+  
+  [data-theme="daylight"] .connection-line {
+    stroke: #000000;
+  }
+}
+
+/* 减少动画模式 */
+@media (prefers-reduced-motion: reduce) {
+  .connection-line {
+    transition: none;
+  }
+  
+  .connection-line.creating {
+    animation: none;
+    stroke-dasharray: 5,5;
+  }
+  
+  .node-handle:hover {
+    transition: none;
+  }
+}

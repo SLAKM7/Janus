@@ -1,0 +1,79 @@
+{
+  "id": "test-workflow-with-ports",
+  "name": "测试端点连接工作流",
+  "nodes": [
+    {
+      "id": "node-1",
+      "type": "Start",
+      "position": { "x": 100, "y": 100 },
+      "data": {
+        "label": "开始",
+        "description": "工作流开始节点"
+      }
+    },
+    {
+      "id": "node-2",
+      "type": "Manual",
+      "position": { "x": 100, "y": 250 },
+      "data": {
+        "label": "手动触发",
+        "description": "手动触发工作流"
+      }
+    },
+    {
+      "id": "node-3",
+      "type": "HttpRequest",
+      "position": { "x": 400, "y": 100 },
+      "data": {
+        "label": "HTTP请求",
+        "description": "发送HTTP请求"
+      }
+    },
+    {
+      "id": "node-4",
+      "type": "Condition",
+      "position": { "x": 700, "y": 100 },
+      "data": {
+        "label": "条件判断",
+        "description": "根据条件分支"
+      }
+    },
+    {
+      "id": "node-5",
+      "type": "SendMail",
+      "position": { "x": 1000, "y": 50 },
+      "data": {
+        "label": "发送邮件",
+        "description": "发送通知邮件"
+      }
+    },
+    {
+      "id": "node-6",
+      "type": "Database",
+      "position": { "x": 1000, "y": 200 },
+      "data": {
+        "label": "数据库操作",
+        "description": "查询数据库"
+      }
+    },
+    {
+      "id": "node-7",
+      "type": "Merge",
+      "position": { "x": 1300, "y": 125 },
+      "data": {
+        "label": "合并结果",
+        "description": "合并多个输入"
+      }
+    },
+    {
+      "id": "node-8",
+      "type": "End",
+      "position": { "x": 1600, "y": 125 },
+      "data": {
+        "label": "结束",
+        "description": "工作流结束"
+      }
+    }
+  ],
+  "connections": []
+}

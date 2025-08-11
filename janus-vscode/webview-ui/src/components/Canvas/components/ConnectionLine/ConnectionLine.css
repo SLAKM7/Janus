@@ -1,0 +1,34 @@
+.connection-line {
+  /* 移除过渡动画以获得更流畅的更新 */
+  pointer-events: none;
+}
+
+.connection-line__main {
+  /* 只对颜色和宽度添加过渡，不影响路径 */
+  transition: stroke 0.15s, stroke-width 0.15s;
+}
+
+.connection-line:hover .connection-line__main {
+  stroke: var(--janus-color-primary);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 4px rgba(0, 184, 148, 0.4));
+}
+
+.connection-line.selected .connection-line__main {
+  stroke: var(--janus-color-primary);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px rgba(0, 184, 148, 0.6));
+}
+
+.connection-line__background {
+  animation: flow 2s linear infinite;
+}
+
+@keyframes flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -10;
+  }
+}

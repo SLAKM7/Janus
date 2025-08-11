@@ -22,10 +22,6 @@ import { CanvasCoordinateService } from '@/services/CanvasCoordinateService';
 import { GridService } from '@/services/GridService';
 import { CanvasBoundsService } from '@/services/CanvasBoundsService';
 
-// Hook导入测试
-import { useCanvasCache } from '@/hooks/useCanvasCache';
-import { useCanvasInteractionV2 } from '@/hooks/useCanvasInteractionV2';
-
 // 性能工具导入测试
 import { debounce, throttle, rafThrottle, BatchProcessor } from '@/utils/performanceUtils';
 
@@ -33,7 +29,6 @@ import { debounce, throttle, rafThrottle, BatchProcessor } from '@/utils/perform
 import { CANVAS_CONFIG } from '@/constants/CanvasConstants';
 
 // 组件导入测试
-import { LayeredCanvas } from '@/components/Canvas/LayeredCanvas';
 import { CoordinateDebugger } from '@/components/Debug/CoordinateDebugger';
 
 // 类型验证函数（编译时检查，运行时不执行）

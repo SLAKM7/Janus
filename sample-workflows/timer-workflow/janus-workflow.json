@@ -1,0 +1,53 @@
+{
+  "janusVersion": "1.0.0",
+  "name": "定时任务工作流",
+  "description": "每日定时执行的数据同步工作流",
+  "nodes": [
+    {
+      "id": "timer_trigger_1",
+      "type": "timer_trigger",
+      "name": "定时器触发",
+      "position": { "x": 250, "y": 100 },
+      "data": {
+        "label": "定时触发",
+        "description": "每天凌晨2点执行",
+        "schedule": "0 2 * * *",
+        "icon": "⏰"
+      }
+    },
+    {
+      "id": "fetch_data_1",
+      "type": "http_request",
+      "name": "获取数据",
+      "position": { "x": 450, "y": 100 },
+      "data": {
+        "label": "获取源数据",
+        "description": "从API获取最新数据",
+        "url": "https://api.example.com/data",
+        "method": "GET"
+      }
+    },
+    {
+      "id": "save_data_1",
+      "type": "database",
+      "name": "保存数据",
+      "position": { "x": 650, "y": 100 },
+      "data": {
+        "label": "存储到数据库",
+        "description": "将数据保存到本地数据库"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_1",
+      "source": "timer_trigger_1",
+      "target": "fetch_data_1"
+    },
+    {
+      "id": "edge_2",
+      "source": "fetch_data_1",
+      "target": "save_data_1"
+    }
+  ]
+}

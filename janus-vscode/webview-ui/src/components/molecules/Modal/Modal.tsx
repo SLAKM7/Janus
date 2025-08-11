@@ -8,7 +8,7 @@ interface ModalProps {
   title?: string;
   children: React.ReactNode;
   className?: string;
-  size?: 'small' | 'medium' | 'large';
+  size?: 'small' | 'medium' | 'large' | 'extraLarge';
 }
 
 export const Modal: React.FC<ModalProps> = ({
@@ -54,6 +54,14 @@ export const Modal: React.FC<ModalProps> = ({
       <div 
         className={`modal-content modal-${size}`}
         onClick={(e) => e.stopPropagation()}
+        onWheel={(e) => {
+          // 阻止滚轮事件冒泡到画布，避免触发缩放
+          e.stopPropagation();
+        }}
+        onMouseDown={(e) => {
+          // 阻止鼠标事件冒泡
+          e.stopPropagation();
+        }}
       >
         {title && (
           <div className="modal-header">

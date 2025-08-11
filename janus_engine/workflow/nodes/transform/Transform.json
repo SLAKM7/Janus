@@ -1,0 +1,20 @@
+{
+  "name": "Transform",
+  "category": "transform",
+  "description": "转换数据格式",
+  "icon": "🔄",
+  "color": "#6c5ce7",
+  "inputs": [
+    {
+      "name": "data",
+      "dataType": "any",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "dataType": "any"
+    }
+  ]
+}

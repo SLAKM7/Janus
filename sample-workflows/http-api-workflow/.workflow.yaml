@@ -1,0 +1,11 @@
+name: HTTP API Workflow
+description: 示例 HTTP API 工作流，处理外部 API 请求
+author: Janus Team
+version: 1.0.0
+triggerType: http
+tags:
+  - http
+  - api
+  - sample
+createdAt: 2024-01-10T10:00:00Z
+updatedAt: 2024-01-10T10:00:00Z

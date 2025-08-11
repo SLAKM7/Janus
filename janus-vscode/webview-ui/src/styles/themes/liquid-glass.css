@@ -9,6 +9,8 @@
     rgba(138, 43, 226, 0.1) 35%,
     rgba(30, 144, 255, 0.1) 100%);
   --janus-color-background-panel: rgba(255, 255, 255, 0.12);
+  --janus-color-background: #0f172a;
+  --janus-color-grid-dot: rgba(59, 130, 246, 0.2);
   --janus-color-background-canvas: linear-gradient(135deg, 
     rgba(0, 191, 255, 0.15) 0%, 
     rgba(138, 43, 226, 0.1) 35%, 
@@ -70,6 +72,7 @@
   --janus-space-xxl: 32px;
   --janus-space-xxxl: 48px;
 
+  --janus-radius-xs: 6px;
   --janus-radius-s: 12px;
   --janus-radius-m: 16px;
   --janus-radius-l: 20px;
@@ -349,6 +352,13 @@
   background-repeat: no-repeat;
   padding-right: 40px;
   appearance: none;
+}
+
+/* Fix select option styling for liquid glass */
+[data-theme='liquid-glass'] select option {
+  background: rgba(0, 0, 0, 0.9);
+  color: rgba(255, 255, 255, 0.95);
+  padding: 8px 12px;
 }
 
 /* Button styles for liquid glass */

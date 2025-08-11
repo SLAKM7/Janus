@@ -1,40 +1,141 @@
+/* Modern Input Component - Janus Theme Compatible */
 .input-container {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
+  width: 100%;
 }
 
 .input-label {
   font-size: 14px;
   font-weight: 500;
-  color: var(--text-primary);
+  color: var(--janus-color-text-primary);
+  line-height: 1.2;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .input {
-  padding: 8px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  background: var(--bg-primary);
-  color: var(--text-primary);
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--janus-color-border-default);
+  border-radius: 8px;
+  background: var(--janus-color-background-input);
+  color: var(--janus-color-text-primary);
   font-size: 14px;
-  transition: all 0.2s;
+  font-family: inherit;
+  line-height: 1.5;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--janus-color-text-tertiary);
+  opacity: 1;
 }
 
 .input:focus {
-  outline: none;
-  border-color: var(--accent-color);
-  box-shadow: 0 0 0 2px rgba(var(--accent-color-rgb), 0.2);
+  border-color: var(--janus-color-border-interactive);
+  box-shadow: 0 0 0 2px rgba(138, 43, 226, 0.2);
+  background: var(--janus-color-background-input);
 }
 
-.input.error {
-  border-color: var(--error-color);
-}
-
-.input.error:focus {
-  box-shadow: 0 0 0 2px rgba(var(--error-color-rgb), 0.2);
+.input:disabled {
+  background: var(--janus-color-background-tertiary);
+  color: var(--janus-color-text-tertiary);
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .input-error {
+  border-color: var(--janus-color-error);
+}
+
+.input-error:focus {
+  box-shadow: 0 0 0 2px rgba(244, 67, 54, 0.2);
+}
+
+.input-with-left-icon {
+  padding-left: 44px;
+}
+
+.input-with-right-icon {
+  padding-right: 44px;
+}
+
+.input-icon-left,
+.input-icon-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--janus-color-text-secondary);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.input-icon-left {
+  left: 12px;
+}
+
+.input-icon-right {
+  right: 12px;
+}
+
+.input:focus + .input-icon-left,
+.input:focus + .input-icon-right,
+.input-wrapper:focus-within .input-icon-left,
+.input-wrapper:focus-within .input-icon-right {
+  color: var(--janus-color-primary);
+}
+
+.input-error-text {
   font-size: 12px;
-  color: var(--error-color);
+  color: var(--janus-color-error);
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.input-error-text::before {
+  content: '⚠️';
+  font-size: 12px;
+}
+
+.input-helper-text {
+  font-size: 12px;
+  color: var(--janus-color-text-secondary);
+  line-height: 1.4;
+}
+
+/* Size variants */
+.input-container.input-sm .input {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.input-container.input-lg .input {
+  padding: 16px 20px;
+  font-size: 16px;
+}
+
+/* Type variants */
+.input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.input[type="number"]::-webkit-outer-spin-button,
+.input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }

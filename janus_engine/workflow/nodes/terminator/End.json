@@ -1,0 +1,14 @@
+{
+  "name": "End",
+  "category": "terminator",
+  "description": "工作流结束",
+  "icon": "🏁",
+  "color": "#e17055",
+  "inputs": [
+    {
+      "name": "result",
+      "dataType": "any"
+    }
+  ],
+  "outputs": []
+}

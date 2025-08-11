@@ -1,0 +1,14 @@
+{
+  "name": "Manual",
+  "category": "trigger",
+  "description": "手动触发工作流",
+  "icon": "👆",
+  "color": "#00b894",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "trigger",
+      "dataType": "signal"
+    }
+  ]
+}

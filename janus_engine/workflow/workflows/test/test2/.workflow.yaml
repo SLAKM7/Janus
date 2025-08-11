@@ -1,0 +1,9 @@
+name: test2
+description: test2 工作流
+author: d63181f3fb24d4c477bceb1498f47f2f23ba4549baa8f69125fef20c30c98d46
+version: 1.0.0
+tags:
+  - http
+triggerType: http
+createdAt: '2025-08-08T18:23:52.174Z'
+updatedAt: '2025-08-08T18:23:52.174Z'

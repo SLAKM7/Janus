@@ -1,0 +1,14 @@
+{
+  "name": "Start",
+  "category": "trigger",
+  "description": "工作流开始节点",
+  "icon": "▶️",
+  "color": "#00b894",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "output",
+      "dataType": "signal"
+    }
+  ]
+}

@@ -7,32 +7,63 @@
   --janus-color-background-primary: #10111A;
   --janus-color-background-panel: #1C1D2B;
   --janus-color-background-canvas: #10111A;
+  --janus-color-background: #0a0b14;
   --janus-color-background-input: #242530;
   --janus-color-background-interactive: rgba(255, 255, 255, 0.1);
   --janus-color-background-interactive-hover: rgba(255, 255, 255, 0.15);
+  --janus-color-background-interactive-active: rgba(255, 255, 255, 0.2);
+  --janus-color-background-secondary: #1A1B28;
+  --janus-color-background-tertiary: #242530;
+  --janus-color-modal-backdrop: rgba(0, 0, 0, 0.85);
 
   /* Color: Text */
   --janus-color-text-primary: #F0F0F5;
   --janus-color-text-secondary: #A0A0B0;
+  --janus-color-text-tertiary: #808090;
   --janus-color-text-placeholder: #707080;
   --janus-color-text-accent: #E100FF;
 
   /* Color: Border */
   --janus-color-border-default: #303140;
   --janus-color-border-interactive: #8A2BE2;
+  --janus-color-border-hover: #4A4B5A;
+  --janus-color-border-focus: #8A2BE2;
 
   /* Color: Accent */
   --janus-color-accent-primary: #8A2BE2;
+  --janus-color-accent-primary-hover: #9932CC;
   --janus-color-accent-gradient: linear-gradient(135deg, #7F00FF, #E100FF);
   --janus-color-accent-glow: 0 0 8px rgba(140, 43, 226, 0.5);
 
   /* Color: Functional */
-  --janus-color-functional-success: rgba(0, 255, 127, 0.15);
-  --janus-color-functional-success-hover: rgba(0, 255, 127, 0.25);
-  --janus-color-functional-danger: rgba(255, 69, 0, 0.3);
-  --janus-color-functional-danger-hover: #FF4500;
+  --janus-color-functional-success: #00FF7F;
+  --janus-color-functional-success-hover: rgba(0, 255, 127, 0.9);
+  --janus-color-functional-success-text: #0A0B14;
+  --janus-color-functional-warning: #FFD700;
+  --janus-color-functional-warning-hover: #FFE55C;
+  --janus-color-functional-warning-text: #0A0B14;
+  --janus-color-functional-danger: #FF4500;
+  --janus-color-functional-danger-hover: #FF6347;
+  --janus-color-functional-danger-text: #F0F0F5;
+  --janus-color-functional-info: #1E90FF;
+  --janus-color-functional-info-hover: #4169E1;
+  --janus-color-functional-info-text: #F0F0F5;
+  
+  /* Grid */
+  --janus-color-grid-dot: rgba(147, 51, 234, 0.3);
+
+  /* Z-Index */
+  --janus-z-index-dropdown: 1000;
+  --janus-z-index-sticky: 1020;
+  --janus-z-index-fixed: 1030;
+  --janus-z-index-modal-backdrop: 1040;
+  --janus-z-index-modal: 1050;
+  --janus-z-index-popover: 1060;
+  --janus-z-index-tooltip: 1070;
+  --janus-z-index-toast: 1080;
 
   /* Spacing & Radius */
+  --janus-radius-xs: 2px;
   --janus-radius-s: 4px;
   --janus-radius-m: 6px;
   --janus-radius-l: 8px;
@@ -44,22 +75,42 @@
   --janus-space-l: 16px;
   --janus-space-xl: 24px;
   --janus-space-xxl: 32px;
+  --janus-space-xxxl: 48px;
 
-  /* Font */
-  --janus-font-family: 'Inter', -apple-system, sans-serif;
+  /* Typography */
+  --janus-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --janus-font-family-mono: 'JetBrains Mono', 'SF Mono', Monaco, 'Cascadia Code', monospace;
+
+  --janus-font-size-xs: 10px;
   --janus-font-size-s: 12px;
   --janus-font-size-m: 14px;
   --janus-font-size-l: 16px;
   --janus-font-size-xl: 18px;
+  --janus-font-size-xxl: 20px;
 
+  --janus-font-weight-light: 300;
   --janus-font-weight-regular: 400;
   --janus-font-weight-medium: 500;
   --janus-font-weight-bold: 600;
+  --janus-font-weight-black: 700;
 
-  /* Shadow */
+  --janus-line-height-tight: 1.2;
+  --janus-line-height-normal: 1.4;
+  --janus-line-height-relaxed: 1.6;
+
+  /* Transitions */
+  --janus-transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --janus-transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --janus-transition-slow: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Shadows */
   --janus-shadow-panel: 0 8px 32px rgba(0, 0, 0, 0.3);
   --janus-shadow-node: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --janus-shadow-node-hover: 0 8px 24px rgba(0, 0, 0, 0.25);
   --janus-shadow-node-dragging: 0 12px 48px rgba(0, 0, 0, 0.4);
+  --janus-shadow-button: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --janus-shadow-button-hover: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --janus-shadow-input-focus: 0 0 0 3px rgba(138, 43, 226, 0.2);
 
   /* Grid colors for nebula theme */
   --janus-color-grid-dot: rgba(138, 43, 226, 0.4);

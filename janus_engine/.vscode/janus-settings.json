@@ -3,17 +3,22 @@
   "executablePath": "./janus.exe",
   "templatePaths": {
     "node": {
-      "path": "./workflow/templates/node.go.tpl",
+      "templatePath": "./workflow/templates/node.go.tpl",
+      "outputPath": "internal\\nodes\\{{category}}\\{{node_name}}.go",
       "fileExtension": ".go",
-      "outputPath": "./internal/nodes"
+      "fileNamingRule": "{{node_name}}",
+      "generateStrategy": "overwrite"
     },
     "node_impl": {
-      "path": "./workflow/templates/node_impl.go.tpl",
+      "templatePath": "./workflow/templates/node_impl.go.tpl",
+      "outputPath": "internal\\nodes\\{{category}}\\{{node_name}}_impl.go",
       "fileExtension": ".go",
-      "outputPath": "./internal/nodes",
-      "fileNamingRule": "{{node_name}}_impl"
+      "fileNamingRule": "{{node_name}}_impl",
+      "generateStrategy": "skip"
     }
   },
-  "historyMaxSize": 50,
-  "autoSave": true
+  "historyMaxSize": 200,
+  "autoSave": true,
+  "theme": "liquid-glass",
+  "workflowDirectory": "workflow\\workflows"
 }

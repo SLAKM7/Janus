@@ -1,0 +1,29 @@
+{
+  "name": "Condition",
+  "category": "condition",
+  "description": "根据条件分支",
+  "icon": "❓",
+  "color": "#fdcb6e",
+  "inputs": [
+    {
+      "name": "data",
+      "dataType": "any",
+      "required": true
+    },
+    {
+      "name": "condition",
+      "dataType": "string",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "true",
+      "dataType": "any"
+    },
+    {
+      "name": "false",
+      "dataType": "any"
+    }
+  ]
+}

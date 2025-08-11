@@ -1,0 +1,39 @@
+.button-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Alignment variants */
+.button-group--align-left {
+  justify-content: flex-start;
+}
+
+.button-group--align-center {
+  justify-content: center;
+}
+
+.button-group--align-right {
+  justify-content: flex-end;
+}
+
+.button-group--align-space-between {
+  justify-content: space-between;
+}
+
+/* Spacing variants */
+.button-group--spacing-xs {
+  gap: var(--janus-space-xs);
+}
+
+.button-group--spacing-s {
+  gap: var(--janus-space-s);
+}
+
+.button-group--spacing-m {
+  gap: var(--janus-space-m);
+}
+
+.button-group--spacing-l {
+  gap: var(--janus-space-l);
+}

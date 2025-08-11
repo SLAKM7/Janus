@@ -1,0 +1,30 @@
+{
+  "name": "SendMail",
+  "category": "action",
+  "description": "发送电子邮件",
+  "icon": "📧",
+  "color": "#0984e3",
+  "inputs": [
+    {
+      "name": "to",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "name": "subject",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "name": "body",
+      "dataType": "string",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "success",
+      "dataType": "boolean"
+    }
+  ]
+}

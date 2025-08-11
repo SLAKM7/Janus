@@ -147,10 +147,10 @@ export class CanvasCoordinateService {
     };
     
     const extendedWorkspace = {
-      minX: dynamicBackgroundSize.width * 0.1,  // 10%边距
-      maxX: dynamicBackgroundSize.width * 0.9,  // 90%位置
-      minY: dynamicBackgroundSize.height * 0.1, // 10%边距  
-      maxY: dynamicBackgroundSize.height * 0.9, // 90%位置
+      minX: dynamicBackgroundSize.width * 0,  // 0%边距
+      maxX: dynamicBackgroundSize.width * 1,  // 100%位置
+      minY: dynamicBackgroundSize.height * 0, // 0%边距  
+      maxY: dynamicBackgroundSize.height * 1, // 100%位置
     };
     
     return {
@@ -161,7 +161,7 @@ export class CanvasCoordinateService {
 
   /**
    * 检查位置是否在工作区内
-   * 工作区坐标范围：(500, 500) 到 (4500, 3500)
+   * 工作区坐标范围：基于 CANVAS_CONFIG.WORKSPACE 配置
    */
   isInWorkspace(position: Position, objectSize: Size): boolean {
     const { WORKSPACE } = CANVAS_CONFIG;
@@ -181,7 +181,7 @@ export class CanvasCoordinateService {
 
   /**
    * 检查矩形是否与工作区相交
-   * 工作区坐标范围：(500, 500) 到 (4500, 3500)
+   * 工作区坐标范围：基于 CANVAS_CONFIG.WORKSPACE 配置
    */
   intersectsCanvas(boundingBox: BoundingBox): boolean {
     const { WORKSPACE } = CANVAS_CONFIG;
@@ -241,7 +241,7 @@ export class CanvasCoordinateService {
    * 缩放到指定点（带智能边界限制）
    */
   zoomToPoint(point: Position, scaleFactor: number, containerSize: Size): CanvasTransform {
-    // 计算最小缩放：确保用户能看到整个背景高度4000，但不能小于最小值
+    // 计算最小缩放：确保用户能看到整个背景高度，但不能小于最小值
     const minScaleForFullHeight = CANVAS_CONFIG.ZOOM.MIN_TO_SHOW_FULL_HEIGHT(containerSize.height);
     const effectiveMinScale = Math.max(CANVAS_CONFIG.ZOOM.MIN, minScaleForFullHeight);
     
@@ -379,7 +379,7 @@ export class CanvasCoordinateService {
       // 上边界约束：视口顶部不能小于0
       constrainedY = -viewBounds.minY * scale;
     } else if (viewportBottom > viewBounds.maxY) {
-      // 下边界约束：视口底部不能大于4000
+      // 下边界约束：视口底部不能大于背景高度
       constrainedY = (containerSize.height - viewBounds.maxY * scale);
     }
     

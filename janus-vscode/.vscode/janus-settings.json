@@ -1,0 +1,23 @@
+{
+  "theme": "nebula",
+  "nodeDirectory": "./workflow/nodes",
+  "executablePath": "",
+  "templatePaths": {
+    "node": {
+      "templatePath": "templates/node.go.tpl",
+      "outputPath": "janus_engine/internal/nodes/{{category}}/{{node_type}}.go",
+      "fileExtension": ".go",
+      "fileNamingRule": "{{node_type}}",
+      "generateStrategy": "create"
+    },
+    "node_impl": {
+      "templatePath": "templates/node_impl.go.tpl",
+      "outputPath": "janus_engine/internal/nodes/{{category}}/{{node_type}}_impl.go",
+      "fileExtension": ".go",
+      "fileNamingRule": "{{node_type}}_impl",
+      "generateStrategy": "create"
+    }
+  },
+  "historyMaxSize": 50,
+  "autoSave": true
+}

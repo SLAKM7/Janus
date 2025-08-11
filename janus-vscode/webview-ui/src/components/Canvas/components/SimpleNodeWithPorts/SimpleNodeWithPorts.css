@@ -1,0 +1,46 @@
+.simple-node-with-ports {
+  position: relative;
+  min-width: 180px;
+  background: var(--janus-color-surface, #2a2a2a);
+  border: 2px solid var(--janus-color-border, #444);
+  border-radius: 8px;
+  padding: 12px;
+  cursor: move;
+  user-select: none;
+  /* 只对特定属性添加过渡，不包括位置 */
+  transition: box-shadow 0.2s, border-color 0.2s;
+  will-change: transform;
+}
+
+.simple-node-with-ports:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.simple-node-with-ports.selected {
+  border-color: var(--janus-color-primary, #00b894);
+  box-shadow: 0 0 0 2px rgba(0, 184, 148, 0.3);
+}
+
+.node-body {
+  position: relative;
+  z-index: 1;
+}
+
+.node-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--janus-color-text, #fff);
+  margin-bottom: 4px;
+}
+
+.node-description {
+  font-size: 12px;
+  color: var(--janus-color-text-secondary, #999);
+}
+
+/* 确保节点主体不会遮挡端口条 */
+.node-body {
+  position: relative;
+  z-index: 1;
+  pointer-events: all;
+}

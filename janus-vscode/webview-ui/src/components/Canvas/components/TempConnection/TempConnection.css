@@ -1,0 +1,13 @@
+.temp-connection {
+  z-index: 1000;
+}
+
+.temp-connection__path {
+  animation: dash 0.5s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -10;
+  }
+}

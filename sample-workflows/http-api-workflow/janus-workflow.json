@@ -1,0 +1,37 @@
+{
+  "janusVersion": "1.0.0",
+  "name": "HTTP API Workflow",
+  "description": "示例 HTTP API 工作流，处理外部 API 请求",
+  "nodes": [
+    {
+      "id": "http_trigger_1",
+      "type": "http_trigger",
+      "name": "HTTP 触发器",
+      "position": { "x": 250, "y": 100 },
+      "data": {
+        "label": "HTTP 触发",
+        "description": "接收 HTTP 请求触发",
+        "method": "POST",
+        "path": "/api/process",
+        "icon": "🌐"
+      }
+    },
+    {
+      "id": "process_node_1",
+      "type": "process",
+      "name": "处理请求",
+      "position": { "x": 450, "y": 100 },
+      "data": {
+        "label": "处理数据",
+        "description": "处理接收到的数据"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_1",
+      "source": "http_trigger_1",
+      "target": "process_node_1"
+    }
+  ]
+}

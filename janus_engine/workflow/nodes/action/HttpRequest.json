@@ -1,0 +1,37 @@
+{
+  "name": "HttpRequest",
+  "category": "action",
+  "description": "发送HTTP请求",
+  "icon": "🌐",
+  "color": "#0984e3",
+  "inputs": [
+    {
+      "name": "url",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "name": "method",
+      "dataType": "string",
+      "default": "GET"
+    },
+    {
+      "name": "headers",
+      "dataType": "object"
+    },
+    {
+      "name": "body",
+      "dataType": "any"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "response",
+      "dataType": "object"
+    },
+    {
+      "name": "status",
+      "dataType": "number"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "janusVersion": "1.0.0",
+  "name": "test",
+  "description": "test 工作流",
+  "nodes": [
+    {
+      "id": "start_1754768011685",
+      "type": "start",
+      "name": "手动触发",
+      "position": {
+        "x": 1470,
+        "y": 1770
+      },
+      "data": {
+        "label": "开始",
+        "description": "手动触发工作流",
+        "icon": "▶️"
+      },
+      "selected": false,
+      "draggable": true
+    },
+    {
+      "id": "Start_1754767550503",
+      "type": "Start",
+      "position": {
+        "x": 980,
+        "y": 1860
+      },
+      "data": {
+        "label": "Start",
+        "inputs": [],
+        "outputs": []
+      },
+      "parameters": {}
+    },
+    {
+      "id": "End_1754806474721",
+      "type": "End",
+      "position": {
+        "x": 1480,
+        "y": 1920
+      },
+      "data": {
+        "label": "End",
+        "inputs": [],
+        "outputs": []
+      },
+      "parameters": {}
+    }
+  ],
+  "edges": [],
+  "lastModified": "2025-08-10T09:41:01.230Z",
+  "settings": {
+    "nodeDirectory": "./workflow/nodes",
+    "executablePath": "./janus.exe",
+    "templatePaths": {
+      "node": {
+        "templatePath": "./workflow/templates/node.go.tpl",
+        "outputPath": "internal\\nodes\\{{category}}\\{{node_name}}.go",
+        "fileExtension": ".go",
+        "fileNamingRule": "{{node_name}}",
+        "generateStrategy": "overwrite"
+      },
+      "node_impl": {
+        "templatePath": "./workflow/templates/node_impl.go.tpl",
+        "outputPath": "internal\\nodes\\{{category}}\\{{node_name}}_impl.go",
+        "fileExtension": ".go",
+        "fileNamingRule": "{{node_name}}_impl",
+        "generateStrategy": "skip"
+      }
+    },
+    "historyMaxSize": 200,
+    "autoSave": true,
+    "theme": "liquid-glass",
+    "workflowDirectory": "workflow\\workflows"
+  },
+  "connections": [
+    {
+      "id": "connection_1754808476110",
+      "source": "Start_1754767550503",
+      "target": "start_1754768011685",
+      "sourceHandle": "Start_1754767550503_output",
+      "targetHandle": "start_1754768011685_input",
+      "sourcePort": "Start_1754767550503_output",
+      "targetPort": "start_1754768011685_input"
+    },
+    {
+      "id": "connection_1754818857674",
+      "source": "Start_1754767550503",
+      "target": "start_1754768011685",
+      "sourceHandle": "Start_1754767550503_output",
+      "targetHandle": "start_1754768011685_input",
+      "sourcePort": "Start_1754767550503_output",
+      "targetPort": "start_1754768011685_input"
+    },
+    {
+      "id": "connection_1754818859271",
+      "source": "Start_1754767550503",
+      "target": "End_1754806474721",
+      "sourceHandle": "Start_1754767550503_output",
+      "targetHandle": "End_1754806474721_input",
+      "sourcePort": "Start_1754767550503_output",
+      "targetPort": "End_1754806474721_input"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Database",
+  "category": "action",
+  "description": "执行数据库操作",
+  "icon": "🗄️",
+  "color": "#0984e3",
+  "inputs": [
+    {
+      "name": "query",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "name": "params",
+      "dataType": "array"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "rows",
+      "dataType": "array"
+    },
+    {
+      "name": "count",
+      "dataType": "number"
+    }
+  ]
+}

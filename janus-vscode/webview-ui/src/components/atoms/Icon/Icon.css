@@ -1,30 +1,167 @@
+/* Icon Component Styles */
+
 .icon {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  cursor: inherit;
-  transition: transform 0.2s;
+  line-height: 1;
+  user-select: none;
+  transition: all 0.2s ease;
+  vertical-align: middle;
 }
 
-.icon-sm {
+/* Size variants */
+.icon--xs {
   font-size: 12px;
   width: 12px;
   height: 12px;
 }
 
-.icon-md {
+.icon--sm {
   font-size: 16px;
   width: 16px;
   height: 16px;
 }
 
-.icon-lg {
+.icon--md {
   font-size: 20px;
   width: 20px;
   height: 20px;
 }
 
-.icon-xl {
+.icon--lg {
   font-size: 24px;
   width: 24px;
   height: 24px;
+}
+
+.icon--xl {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+}
+
+.icon--custom {
+  width: auto;
+  height: auto;
+}
+
+/* Clickable state */
+.icon--clickable {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.icon--clickable:hover {
+  transform: scale(1.1);
+  opacity: 0.8;
+}
+
+.icon--clickable:active {
+  transform: scale(0.95);
+}
+
+.icon--clickable:focus {
+  outline: 2px solid var(--janus-color-primary, #007acc);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Spin animation */
+.icon--spin {
+  animation: icon-spin 2s linear infinite;
+}
+
+@keyframes icon-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Special styles for certain icons */
+.icon-loading,
+.icon-refresh {
+  animation: icon-spin 1s linear infinite;
+}
+
+/* Disabled state */
+.icon:disabled,
+.icon.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Icon with text */
+.icon-with-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-with-text .icon {
+  margin-right: 4px;
+}
+
+/* Icon button styles */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.icon-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.icon-button:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Icon group */
+.icon-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Status colors */
+.icon--success {
+  color: var(--janus-color-success, #00b894);
+}
+
+.icon--error {
+  color: var(--janus-color-error, #e74c3c);
+}
+
+.icon--warning {
+  color: var(--janus-color-warning, #fdcb6e);
+}
+
+.icon--info {
+  color: var(--janus-color-info, #74b9ff);
+}
+
+/* Theme-aware colors */
+.icon--primary {
+  color: var(--janus-color-primary);
+}
+
+.icon--secondary {
+  color: var(--janus-color-secondary);
+}
+
+.icon--muted {
+  color: var(--janus-color-text-muted);
+  opacity: 0.7;
 }

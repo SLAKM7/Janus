@@ -108,24 +108,25 @@ function activate(context) {
             vscode.window.showErrorMessage('请先打开一个工作区文件夹。');
             return;
         }
-        let workflowFilePath;
-        if (uri) {
-            workflowFilePath = uri.fsPath;
+        // If no specific URI is provided, create panel with workflow browser mode
+        if (!uri) {
+            // Create or show the panel in browser mode
+            WorkflowDesignerPanel_1.WorkflowDesignerPanel.createOrShowWithBrowser(context.extensionUri, context);
+            return;
         }
-        else {
-            workflowFilePath = path.join(workspaceFolder.uri.fsPath, 'janus-workflow.json');
-        }
+        // If a specific workflow file is provided, open it directly
+        const workflowFilePath = uri.fsPath;
         if (!fs.existsSync(workflowFilePath)) {
             vscode.window.showWarningMessage(`工作流文件不存在: ${path.basename(workflowFilePath)}`, '创建').then(selection => {
                 if (selection === '创建') {
                     const defaultContent = { janusVersion: "1.0", name: "New Workflow", nodes: [], edges: [] };
                     fs.writeFileSync(workflowFilePath, JSON.stringify(defaultContent, null, 2));
-                    WorkflowDesignerPanel_1.WorkflowDesignerPanel.createOrShow(context.extensionUri, workflowFilePath);
+                    WorkflowDesignerPanel_1.WorkflowDesignerPanel.createOrShow(context.extensionUri, workflowFilePath, context);
                 }
             });
         }
         else {
-            WorkflowDesignerPanel_1.WorkflowDesignerPanel.createOrShow(context.extensionUri, workflowFilePath);
+            WorkflowDesignerPanel_1.WorkflowDesignerPanel.createOrShow(context.extensionUri, workflowFilePath, context);
         }
     });
     // 注册命令：创建工作流
@@ -165,7 +166,7 @@ function activate(context) {
     workflowFileWatcher.onDidCreate((uri) => {
         vscode.window.showInformationMessage('检测到工作流文件，是否打开设计器？', '打开设计器').then((selection) => {
             if (selection === '打开设计器') {
-                WorkflowDesignerPanel_1.WorkflowDesignerPanel.createOrShow(context.extensionUri, uri.fsPath);
+                WorkflowDesignerPanel_1.WorkflowDesignerPanel.createOrShow(context.extensionUri, uri.fsPath, context);
             }
         });
     });
@@ -341,53 +342,106 @@ async function generateNodeFromDefinition(definitionUri, context) {
             vscode.window.showErrorMessage('节点定义文件缺少 "name" 或 "type" 字段。');
             return;
         }
-        // 2. Get template paths from configuration or use defaults
-        const config = vscode.workspace.getConfiguration('janus');
-        const getTemplateUri = (configKey, defaultPath) => {
-            const userPath = config.get(configKey);
-            if (userPath && path.isAbsolute(userPath) && fs.existsSync(userPath)) {
-                return vscode.Uri.file(userPath);
-            }
-            return vscode.Uri.joinPath(context.extensionUri, defaultPath);
-        };
-        const interfaceTemplateUri = getTemplateUri('templates.nodeInterfacePath', 'templates/node.go.tpl');
-        const implTemplateUri = getTemplateUri('templates.nodeImplementationPath', 'templates/node_impl.go.tpl');
-        // 3. Read templates
-        const interfaceTemplateContent = (await vscode.workspace.fs.readFile(interfaceTemplateUri)).toString();
-        const implTemplateContent = (await vscode.workspace.fs.readFile(implTemplateUri)).toString();
-        // 4. Compile templates with Handlebars
-        const interfaceTemplate = Handlebars.compile(interfaceTemplateContent);
-        const implTemplate = Handlebars.compile(implTemplateContent);
+        // 2. Load janus-settings.json to get all template configurations
+        const settingsPath = path.join(workspaceFolder.uri.fsPath, '.vscode', 'janus-settings.json');
+        let templateConfigs = {};
+        if (fs.existsSync(settingsPath)) {
+            const settingsContent = fs.readFileSync(settingsPath, 'utf-8');
+            const settings = JSON.parse(settingsContent);
+            templateConfigs = settings.templatePaths || {};
+        }
+        else {
+            // Fallback to default templates if no settings file
+            templateConfigs = {
+                'node': {
+                    templatePath: 'templates/node.go.tpl',
+                    outputPath: 'janus_engine/internal/nodes/{{category}}/{{node_type}}.go'
+                },
+                'node_impl': {
+                    templatePath: 'templates/node_impl.go.tpl',
+                    outputPath: 'janus_engine/internal/nodes/{{category}}/{{node_type}}_impl.go'
+                }
+            };
+        }
+        // 3. Prepare template data with all possible variables
+        const category = definition.category || 'custom';
+        const nodeType = definition.type.toLowerCase().replace(/node$/, '');
+        const nodeName = definition.name;
         const templateData = {
             TypeName: definition.type,
-            NodeName: definition.name,
-            // You can add more fields from the definition here
+            NodeName: nodeName,
+            node_name: nodeType,
+            node_type: nodeType,
+            category: category,
+            // Add all fields from definition for maximum flexibility
+            ...definition
         };
-        const interfaceGoCode = interfaceTemplate(templateData);
-        const implGoCode = implTemplate(templateData);
-        // 5. Ask user where to save the files
-        const saveDirUri = await vscode.window.showOpenDialog({
-            canSelectFolders: true,
-            canSelectFiles: false,
-            canSelectMany: false,
-            openLabel: '选择生成节点的目录',
-            defaultUri: vscode.Uri.joinPath(workspaceFolder.uri, 'janus_engine', 'internal', 'nodes', 'custom')
-        });
-        if (!saveDirUri || saveDirUri.length === 0) {
-            return; // User cancelled
+        // 4. Process each template configuration
+        const generatedFiles = [];
+        for (const [templateKey, templateConfig] of Object.entries(templateConfigs)) {
+            if (!templateConfig || typeof templateConfig !== 'object')
+                continue;
+            const config = templateConfig;
+            const templatePath = config.templatePath;
+            const outputPathPattern = config.outputPath;
+            if (!templatePath || !outputPathPattern) {
+                console.warn(`Skipping template ${templateKey}: missing templatePath or outputPath`);
+                continue;
+            }
+            // Resolve template file path
+            let templateUri;
+            if (path.isAbsolute(templatePath)) {
+                templateUri = vscode.Uri.file(templatePath);
+            }
+            else {
+                // Try relative to workspace first
+                const workspaceTemplatePath = path.join(workspaceFolder.uri.fsPath, templatePath);
+                if (fs.existsSync(workspaceTemplatePath)) {
+                    templateUri = vscode.Uri.file(workspaceTemplatePath);
+                }
+                else {
+                    // Fall back to extension templates
+                    templateUri = vscode.Uri.joinPath(context.extensionUri, templatePath);
+                }
+            }
+            // Check if template file exists
+            try {
+                await vscode.workspace.fs.stat(templateUri);
+            }
+            catch {
+                console.warn(`Template file not found: ${templatePath}`);
+                continue;
+            }
+            // Read and compile template
+            const templateContent = (await vscode.workspace.fs.readFile(templateUri)).toString();
+            const compiledTemplate = Handlebars.compile(templateContent);
+            const generatedCode = compiledTemplate(templateData);
+            // Process output path with Handlebars
+            const outputPathCompiled = Handlebars.compile(outputPathPattern);
+            const outputPath = outputPathCompiled(templateData);
+            // Create full output path
+            const fullOutputPath = path.join(workspaceFolder.uri.fsPath, outputPath);
+            const outputUri = vscode.Uri.file(fullOutputPath);
+            // Ensure output directory exists
+            const outputDir = path.dirname(fullOutputPath);
+            if (!fs.existsSync(outputDir)) {
+                fs.mkdirSync(outputDir, { recursive: true });
+            }
+            // Write generated file
+            await vscode.workspace.fs.writeFile(outputUri, Buffer.from(generatedCode));
+            generatedFiles.push(outputUri);
+            console.log(`Generated ${templateKey}: ${outputPath}`);
         }
-        const targetDir = saveDirUri[0];
-        const baseFileName = definition.type.replace(/Node$/, '').toLowerCase();
-        // Ensure directory exists
-        await vscode.workspace.fs.createDirectory(targetDir);
-        // 6. Write generated files
-        const interfaceFilePath = vscode.Uri.joinPath(targetDir, `${baseFileName}.go`);
-        const implFilePath = vscode.Uri.joinPath(targetDir, `${baseFileName}_impl.go`);
-        await vscode.workspace.fs.writeFile(interfaceFilePath, Buffer.from(interfaceGoCode));
-        await vscode.workspace.fs.writeFile(implFilePath, Buffer.from(implGoCode));
-        vscode.window.showInformationMessage(`成功生成节点 '${definition.name}'!`, '打开文件').then(selection => {
-            if (selection === '打开文件') {
-                vscode.window.showTextDocument(implFilePath);
+        if (generatedFiles.length === 0) {
+            vscode.window.showWarningMessage('没有生成任何文件。请检查模板配置。');
+            return;
+        }
+        // Show success message with option to open files
+        vscode.window.showInformationMessage(`成功生成节点 '${definition.name}'! 生成了 ${generatedFiles.length} 个文件。`, '打开文件').then(selection => {
+            if (selection === '打开文件' && generatedFiles.length > 0) {
+                // Open the first implementation file (usually the most important one)
+                const implFile = generatedFiles.find(f => f.fsPath.includes('_impl.go')) || generatedFiles[0];
+                vscode.window.showTextDocument(implFile);
             }
         });
     }

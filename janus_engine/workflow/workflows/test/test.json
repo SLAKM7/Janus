@@ -1,0 +1,26 @@
+{
+  "janusVersion": "1.0.0",
+  "name": "test",
+  "description": "test 工作流",
+  "nodes": [
+    {
+      "id": "http_1754678355958",
+      "type": "http_trigger",
+      "name": "HTTP 触发器",
+      "position": {
+        "x": 250,
+        "y": 100
+      },
+      "data": {
+        "label": "HTTP 触发",
+        "description": "接收 HTTP 请求触发",
+        "method": "POST",
+        "path": "/webhook",
+        "icon": "🌐"
+      },
+      "selected": false,
+      "draggable": true
+    }
+  ],
+  "edges": []
+}
